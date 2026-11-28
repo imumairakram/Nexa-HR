@@ -626,7 +626,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="up"
           subtext="Workforce Clearance"
-          chartColor="sky"
+          chartColor="purple"
           dataPoints={workforceSparkData}
           loading={loading}
         />
@@ -640,7 +640,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="up"
           subtext="Delegated Permissions"
-          chartColor="sky"
+          chartColor="emerald"
           dataPoints={customSparkData}
           loading={loading}
         />
@@ -654,7 +654,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="dot"
           subtext="Superuser Privileges"
-          chartColor="sky"
+          chartColor="amber"
           dataPoints={adminSparkData}
           loading={loading}
         />
@@ -668,7 +668,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="up"
           subtext="Security Governance"
-          chartColor="sky"
+          chartColor="rose"
           dataPoints={modulesSparkData}
           loading={loading}
         />
