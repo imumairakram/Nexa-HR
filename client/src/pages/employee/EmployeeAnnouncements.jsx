@@ -35,6 +35,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import EmployeePageHeader from '../../components/navigation/EmployeePageHeader';
+import SparkMetricCard from '../../components/common/SparkMetricCard';
 import { AnnouncementSkeleton } from '../../components/common/Skeleton';
 import ModernSearchBarSection from '../../components/common/ModernSearchBarSection';
 import { api } from '../../services/api';
@@ -401,6 +402,67 @@ const EmployeeAnnouncements = () => {
           </p>
         </div>
       )}
+
+      {/* ========================================================================= */}
+      {/* 1. TELEMETRY KPI CARDS WITH SPARKLINES */}
+      {/* ========================================================================= */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <SparkMetricCard
+          variant="light"
+          title="Total Bulletins"
+          value={announcements.length}
+          unit={announcements.length === 1 ? 'Notice' : 'Notices'}
+          badgeText="Published"
+          badgeType="positive"
+          badgeIcon="up"
+          subtext="Company Feed"
+          chartColor="purple"
+          presetWave="wave1"
+          loading={loading}
+        />
+
+        <SparkMetricCard
+          variant="light"
+          title="Pinned Notices"
+          value={announcements.filter((a) => a.pinned).length}
+          unit="Pinned"
+          badgeText="Top Priority"
+          badgeType="positive"
+          badgeIcon="up"
+          subtext="Feed Priority"
+          chartColor="amber"
+          presetWave="wave2"
+          loading={loading}
+        />
+
+        <SparkMetricCard
+          variant="light"
+          title="Acknowledged"
+          value={announcements.filter((a) => a.acknowledged).length}
+          unit="Read"
+          badgeText={`${announcements.length > 0 ? Math.round((announcements.filter((a) => a.acknowledged).length / announcements.length) * 100) : 0}% Rate`}
+          badgeType="positive"
+          badgeIcon="dot"
+          subtext="Your Read Receipts"
+          chartColor="emerald"
+          presetWave="wave3"
+          loading={loading}
+        />
+
+        <SparkMetricCard
+          variant="light"
+          title="Events & Retreats"
+          value={announcements.filter((a) => a.category === 'EVENTS').length}
+          unit="Events"
+          badgeText="Gatherings"
+          badgeType="positive"
+          badgeIcon="dot"
+          subtext="Company Calendar"
+          chartColor="rose"
+          presetWave="wave4"
+          loading={loading}
+        />
+      </div>
 
       {/* ========================================================================= */}
       {/* 2. MODERN DYNAMIC SEARCH & CATEGORY FILTER COMMAND BAR */}
