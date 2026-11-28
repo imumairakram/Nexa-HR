@@ -1670,13 +1670,13 @@ ${doc.description || 'This document serves as an official verified corporate rec
                           key={doc.id}
                           className="hover:bg-sky-50/30 dark:hover:bg-slate-800/40 transition-colors group"
                         >
-                          <td className="py-4 px-6">
-                            <div className="flex items-center gap-3">
+                          <td className="py-4 pl-5 pr-3">
+                            <div className="flex items-center gap-2.5">
                               <div className="w-9 h-9 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 border border-sky-200/70 dark:border-sky-800/60 shadow-2xs">
                                 <FileText className="w-4 h-4" />
                               </div>
-                              <div className="min-w-0">
-                                <span className="font-extrabold text-slate-900 dark:text-white text-xs block group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors truncate max-w-xs">
+                              <div className="min-w-0 max-w-[180px] xl:max-w-[230px]">
+                                <span className="font-extrabold text-slate-900 dark:text-white text-xs block line-clamp-2 whitespace-normal leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                                   {doc.title && doc.title.trim().toLowerCase() !== 'file' ? doc.title : (doc.typeLabel || 'Professional Certificate')}
                                 </span>
                                 <span className="text-[10px] text-[#687589] dark:text-slate-400 font-sans tabular-nums font-bold tracking-tight">

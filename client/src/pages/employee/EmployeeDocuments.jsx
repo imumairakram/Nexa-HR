@@ -1222,15 +1222,15 @@ const EmployeeDocuments = () => {
                             key={doc.id}
                             className="hover:bg-sky-50/30 dark:hover:bg-slate-800/50 transition-colors group"
                           >
-                            <td className="py-4 px-6">
-                              <div className="flex items-center gap-3">
+                            <td className="py-4 pl-4 pr-2.5">
+                              <div className="flex items-center gap-2.5">
                                 <div
-                                  className={`w-10 h-10 rounded-2xl ${typeInfo.bg} ${typeInfo.color} flex items-center justify-center shrink-0 border ${typeInfo.border} shadow-xs group-hover:scale-105 transition-transform`}
+                                  className={`w-9 h-9 rounded-2xl ${typeInfo.bg} ${typeInfo.color} flex items-center justify-center shrink-0 border ${typeInfo.border} shadow-xs group-hover:scale-105 transition-transform`}
                                 >
                                   {typeInfo.icon}
                                 </div>
-                                <div className="min-w-0 max-w-[240px] lg:max-w-xs">
-                                  <span className="font-extrabold text-slate-900 dark:text-white text-xs block truncate group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                                <div className="min-w-0 max-w-[175px] xl:max-w-[220px]">
+                                  <span className="font-extrabold text-slate-900 dark:text-white text-xs block line-clamp-2 whitespace-normal leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                                     {formatDocumentTitle(doc)}
                                   </span>
                                   <div className="flex items-center gap-2 mt-0.5">
@@ -1251,10 +1251,10 @@ const EmployeeDocuments = () => {
                               </span>
                             </td>
 
-                            <td className="py-4 px-4 whitespace-nowrap text-slate-700 dark:text-slate-300">
-                              <div className="flex items-center gap-2">
+                            <td className="py-4 px-2.5 whitespace-nowrap text-slate-700 dark:text-slate-300">
+                              <div className="flex items-center gap-1.5">
                                 <Building className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                                <span className="font-bold text-xs truncate max-w-[170px]">
+                                <span className="font-bold text-xs truncate max-w-[120px] xl:max-w-[150px]">
                                   {doc.issuer || 'NexaHR Authority'}
                                 </span>
                               </div>
