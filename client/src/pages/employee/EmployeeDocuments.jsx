@@ -1412,19 +1412,35 @@ const EmployeeDocuments = () => {
               <DocumentCardSkeleton count={4} />
             </div>
           ) : filteredPolicies.length === 0 ? (
-            <div className="p-12 sm:p-16 text-center space-y-4">
-              <div className="w-16 h-16 rounded-3xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 mx-auto flex items-center justify-center border border-sky-200/60 dark:border-sky-800/50 shadow-sm">
-                <BookOpen className="w-8 h-8 stroke-[1.8]" />
+            <div className="p-12 sm:p-16 text-center space-y-5">
+              <div className="relative inline-flex">
+                <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-sky-500/10 via-sky-500/15 to-sky-500/20 dark:from-sky-500/20 dark:via-sky-500/20 dark:to-sky-500/30 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-200/70 dark:border-sky-700/50 shadow-xl shadow-sky-500/10">
+                  <BookOpen className="w-10 h-10 stroke-[1.6]" />
+                </div>
+                <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-sky-500 text-white flex items-center justify-center shadow-md">
+                  <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
+                </div>
               </div>
-              <div className="space-y-1.5 max-w-md mx-auto">
-                <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+              <div className="space-y-2 max-w-lg mx-auto">
+                <h4 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
                   {searchQuery ? 'No policies match your search' : 'No Company Policies Published Yet'}
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                   {searchQuery
                     ? 'Try adjusting your search keywords.'
-                    : 'Official organization handbooks, governance charters, and benefits guides published by HR/Admin will appear here.'}
+                    : 'Official organization handbooks, governance policies, and benefits guides published by HR/Admin will appear here.'}
                 </p>
+              </div>
+              <div className="pt-4 flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400 font-semibold">
+                <span className="flex items-center px-3 py-1 rounded-[12px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                  <span>HR Verified Handbooks</span>
+                </span>
+                <span className="flex items-center px-3 py-1 rounded-[12px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                  <span>Version Controlled</span>
+                </span>
+                <span className="flex items-center px-3 py-1 rounded-[12px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                  <span>Company-Wide Compliance</span>
+                </span>
               </div>
             </div>
           ) : (

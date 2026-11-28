@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Megaphone,
   Calendar,
@@ -399,102 +399,6 @@ const EmployeeAnnouncements = () => {
           <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug flex-1 pr-1">
             {toastMsg}
           </p>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 1. FULLY DYNAMIC HERO SPOTLIGHT BANNER WITH LIVE CONTROLS */}
-      {/* ========================================================================= */}
-      {heroNotice && (
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-br from-[#0A8FB5] via-[#087A9B] to-[#07617D] p-5 sm:p-8 shadow-lg shadow-sky-950/15 border border-[#3CC1E6]/30 text-white">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            {/* Left Column: Spotlight details */}
-            <div className="space-y-3.5 flex-1 min-w-0">
-              {heroCandidates.length > 1 && (
-                <div className="flex items-center gap-1 w-fit bg-white/10 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10 mb-2">
-                  <button
-                    onClick={handlePrevHero}
-                    title="Previous Notice"
-                    className="p-1 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-[10px] font-sans tabular-nums font-bold px-1 text-white/90">
-                    {(((heroIndex % heroCandidates.length) + heroCandidates.length) % heroCandidates.length) + 1} / {heroCandidates.length}
-                  </span>
-                  <button
-                    onClick={handleNextHero}
-                    title="Next Notice"
-                    className="p-1 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-
-              <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-[28px] xl:text-3xl font-black tracking-tight text-white leading-tight">
-                {heroNotice.title}
-              </h2>
-
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed max-w-lg font-medium">
-                {heroNotice.summary}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-white/90 font-semibold pt-1">
-                <span className="flex items-center bg-white/15 backdrop-blur-sm text-white px-3 py-1 rounded-xl border border-white/20">
-                  <span>{heroNotice.department}</span>
-                </span>
-                <span className="flex items-center bg-white/15 backdrop-blur-sm text-white px-3 py-1 rounded-xl border border-white/20">
-                  <span>{heroNotice.readTime}</span>
-                </span>
-                {heroNotice.totalTargetCount ? (
-                  <span className="flex items-center bg-white/15 backdrop-blur-sm text-white px-3 py-1 rounded-xl border border-white/20">
-                    <span>{heroNotice.acknowledgedCount || 0} / {heroNotice.totalTargetCount} Acknowledged</span>
-                  </span>
-                ) : heroNotice.acknowledged ? (
-                  <span className="flex items-center bg-white/15 backdrop-blur-sm text-white px-3 py-1 rounded-xl border border-white/20">
-                    <span>Acknowledged</span>
-                  </span>
-                ) : null}
-              </div>
-            </div>
-
-            {/* Right Column: Hero Interactive Actions Card */}
-            <div className="bg-white/15 backdrop-blur-xl rounded-3xl p-6 border border-white/25 shadow-xl text-white flex flex-col items-center text-center min-w-[240px] sm:min-w-[270px] shrink-0 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center border border-sky-200/50 dark:border-sky-800/40">
-                <Megaphone className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-sm font-extrabold text-white">Full Official Memo</div>
-                <div className="text-[11px] text-white/80 mt-0.5">Read complete itinerary & attachments</div>
-              </div>
-
-              <div className="w-full space-y-2 pt-1">
-                <button
-                  onClick={() => setSelectedItem(heroNotice)}
-                  className="w-full px-5 py-2.5 rounded-[12px] bg-white hover:bg-[#E1F4FA] active:bg-[#C8ECF8] text-[#07617D] dark:text-white font-bold text-xs shadow-md shadow-sky-950/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-105"
-                >
-                  <span className="text-[#07617D] dark:text-white">Read Full Notice</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#07617D] dark:text-white" />
-                </button>
-
-                <button
-                  onClick={() => toggleAcknowledge(heroNotice.id)}
-                  className={`w-full px-4 py-2 rounded-[12px] text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border ${
-                    heroNotice.acknowledged
-                      ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-800/50 font-bold'
-                      : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  <Check className={`w-3.5 h-3.5 ${heroNotice.acknowledged ? 'text-sky-400' : 'text-slate-300'}`} />
-                  <span>{heroNotice.acknowledged ? 'Acknowledged' : 'Acknowledge Notice'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       )}
 
