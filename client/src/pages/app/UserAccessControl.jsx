@@ -626,7 +626,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="up"
           subtext="Workforce Clearance"
-          chartColor="purple"
+          chartColor="sky"
           dataPoints={workforceSparkData}
           loading={loading}
         />
@@ -640,7 +640,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="up"
           subtext="Delegated Permissions"
-          chartColor="emerald"
+          chartColor="sky"
           dataPoints={customSparkData}
           loading={loading}
         />
@@ -654,7 +654,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="dot"
           subtext="Superuser Privileges"
-          chartColor="amber"
+          chartColor="sky"
           dataPoints={adminSparkData}
           loading={loading}
         />
@@ -668,7 +668,7 @@ const UserAccessControl = () => {
           badgeType="positive"
           badgeIcon="up"
           subtext="Security Governance"
-          chartColor="rose"
+          chartColor="sky"
           dataPoints={modulesSparkData}
           loading={loading}
         />
@@ -685,7 +685,7 @@ const UserAccessControl = () => {
           <div className="lg:col-span-5 lg:sticky lg:top-6 bg-white/95 dark:bg-[#1E293B]/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-100/80 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-600 via-sky-500 to-cyan-400 text-white flex items-center justify-center shadow-lg shadow-sky-500/25 ring-4 ring-sky-100 dark:ring-sky-950/50 shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#07617D] text-white flex items-center justify-center shadow-lg shadow-[#07617D]/20 ring-4 ring-[#07617D]/10 dark:ring-[#07617D]/30 shrink-0">
                   <Users className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
@@ -998,13 +998,13 @@ const UserAccessControl = () => {
                             className="w-10 h-10 rounded-2xl object-cover ring-2 ring-sky-200/70 dark:ring-sky-900 shadow-xs"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-600 via-sky-500 to-cyan-400 text-white font-extrabold text-xs flex items-center justify-center shadow-md shadow-sky-500/20 ring-2 ring-sky-200/70 dark:ring-sky-900">
+                          <div className="w-10 h-10 rounded-2xl bg-[#07617D] text-white font-extrabold text-xs flex items-center justify-center shadow-md shadow-[#07617D]/20 ring-2 ring-[#07617D]/20 dark:ring-[#07617D]/40">
                             {initials}
                           </div>
                         )}
                         <span
                           className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white dark:border-slate-900 ${
-                            isUserActive ? 'bg-emerald-500' : 'bg-rose-500'
+                            isUserActive ? 'bg-[#07617D]' : 'bg-slate-900 dark:bg-slate-400'
                           }`}
                           title={isUserActive ? 'Active Staff Account' : 'Suspended Account'}
                         />
@@ -1016,12 +1016,12 @@ const UserAccessControl = () => {
                             {emp.firstName} {emp.lastName}
                           </span>
                           {emp.role === 'ADMIN' && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 text-[9px] font-black uppercase border border-rose-200/80 dark:border-rose-900/60">
+                            <span className="px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[9px] font-black uppercase border border-slate-900 dark:border-white">
                               Admin
                             </span>
                           )}
                           {emp.role === 'HR_MANAGER' && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 text-[9px] font-bold uppercase border border-indigo-200/80 dark:border-indigo-900/60">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[#07617D]/10 dark:bg-[#07617D]/30 text-[#07617D] dark:text-[#7DD3E8] text-[9px] font-bold uppercase border border-[#07617D]/25 dark:border-[#07617D]/50">
                               HR Mgr
                             </span>
                           )}
@@ -1138,11 +1138,11 @@ const UserAccessControl = () => {
                       <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                         System Role:
                       </span>
-                      <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-sky-100 dark:border-slate-800 shadow-2xs">
+                      <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
                         {[
-                          { roleKey: 'ADMIN', label: 'Admin', color: 'text-rose-600 dark:text-rose-400' },
-                          { roleKey: 'HR_MANAGER', label: 'HR Manager', color: 'text-indigo-600 dark:text-indigo-400' },
-                          { roleKey: 'EMPLOYEE', label: 'Employee', color: 'text-slate-700 dark:text-slate-300' },
+                          { roleKey: 'ADMIN', label: 'Admin', color: 'text-slate-800 dark:text-slate-200' },
+                          { roleKey: 'HR_MANAGER', label: 'HR Manager', color: 'text-slate-800 dark:text-slate-200' },
+                          { roleKey: 'EMPLOYEE', label: 'Employee', color: 'text-slate-800 dark:text-slate-200' },
                         ].map(({ roleKey, label, color }) => {
                           const isActive = userRole === roleKey;
                           const isSelf = selectedEmployee.id === currentUser.id && roleKey !== selectedEmployee.role;
@@ -1168,7 +1168,7 @@ const UserAccessControl = () => {
                               }
                               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                                 isActive
-                                  ? 'bg-sky-600 text-white shadow-2xs'
+                                  ? 'bg-[#07617D] text-white shadow-2xs'
                                   : `${color} hover:bg-slate-100 dark:hover:bg-slate-800`
                               }`}
                             >
@@ -1193,8 +1193,8 @@ const UserAccessControl = () => {
                         }
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-bold text-[11px] border transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                           userActive
-                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                            : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+                            ? 'bg-[#07617D]/10 dark:bg-[#07617D]/30 text-[#07617D] dark:text-[#7DD3E8] border-[#07617D]/25 dark:border-[#07617D]/50'
+                            : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
                         }`}
                       >
                         {userActive ? (
@@ -1215,9 +1215,9 @@ const UserAccessControl = () => {
 
                 {/* Unsaved Changes Banner */}
                 {hasChanges && (
-                  <div className="flex items-center justify-between p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/90 dark:border-amber-900/60 text-amber-800 dark:text-amber-200 text-xs font-semibold animate-in fade-in">
+                  <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#07617D]/10 dark:bg-[#07617D]/25 border border-[#07617D]/30 dark:border-[#07617D]/50 text-slate-900 dark:text-white text-xs font-semibold animate-in fade-in">
                     <div className="flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                      <AlertCircle className="w-4 h-4 text-[#07617D] dark:text-[#7DD3E8] shrink-0" />
                       <span>
                         Unsaved modifications pending for {selectedEmployee.firstName} {selectedEmployee.lastName}.
                       </span>
@@ -1226,7 +1226,7 @@ const UserAccessControl = () => {
                       <button
                         type="button"
                         onClick={handleDiscardChanges}
-                        className="text-xs text-amber-700 dark:text-amber-300 hover:underline font-bold px-2 py-1 cursor-pointer"
+                        className="text-xs text-slate-700 dark:text-slate-300 hover:underline font-bold px-2 py-1 cursor-pointer"
                       >
                         Discard
                       </button>
@@ -1234,7 +1234,7 @@ const UserAccessControl = () => {
                         type="button"
                         onClick={handleSave}
                         disabled={submitting}
-                        className="px-3 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-all"
+                        className="px-3 py-1 rounded-xl bg-[#07617D] hover:bg-[#054d63] text-white font-bold text-xs shadow-xs cursor-pointer transition-all"
                       >
                         {submitting ? 'Saving...' : 'Save Now'}
                       </button>
@@ -1247,19 +1247,19 @@ const UserAccessControl = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={handleGrantAll}
-                      className="px-3.5 py-2 rounded-[12px] bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/60 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/80 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                      className="px-3.5 py-2 rounded-[12px] bg-[#07617D]/10 hover:bg-[#07617D]/20 dark:bg-[#07617D]/30 dark:hover:bg-[#07617D]/40 text-[#07617D] dark:text-[#7DD3E8] border border-[#07617D]/25 dark:border-[#07617D]/50 text-xs font-bold transition-all cursor-pointer shadow-2xs"
                     >
                       Grant All Features
                     </button>
                     <button
                       onClick={handleRevokeAll}
-                      className="px-3.5 py-2 rounded-[12px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                      className="px-3.5 py-2 rounded-[12px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
                     >
                       Revoke Elevated Rights
                     </button>
                     <button
                       onClick={handleResetDefault}
-                      className="px-3.5 py-2 rounded-[12px] bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-[12px] bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs flex items-center gap-1.5"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Reset to Role Default</span>
@@ -1272,7 +1272,7 @@ const UserAccessControl = () => {
                       onClick={() => setActiveTab('permissions')}
                       className={`px-3.5 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer ${
                         activeTab === 'permissions'
-                          ? 'bg-sky-600 text-white shadow-xs'
+                          ? 'bg-[#07617D] text-white shadow-xs'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1282,7 +1282,7 @@ const UserAccessControl = () => {
                       onClick={() => setActiveTab('audit')}
                       className={`px-3.5 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer ${
                         activeTab === 'audit'
-                          ? 'bg-sky-600 text-white shadow-xs'
+                          ? 'bg-[#07617D] text-white shadow-xs'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1321,7 +1321,7 @@ const UserAccessControl = () => {
 
                             {/* Module Quick Toggle */}
                             <div className="flex items-center gap-2 shrink-0">
-                              <span className="px-2.5 py-0.5 rounded-[12px] text-[11px] font-bold whitespace-nowrap bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/80">
+                              <span className="px-2.5 py-0.5 rounded-[12px] text-[11px] font-bold whitespace-nowrap bg-[#07617D]/10 dark:bg-[#07617D]/30 text-[#07617D] dark:text-[#7DD3E8] border border-[#07617D]/25 dark:border-[#07617D]/50">
                                 {enabledCount} / {module.features.length}
                               </span>
                               <button
@@ -1329,8 +1329,8 @@ const UserAccessControl = () => {
                                 onClick={() => handleToggleModule(module.id, !allEnabled)}
                                 className={`h-[26px] inline-flex items-center whitespace-nowrap text-[11px] font-bold px-3 rounded-[12px] transition-all cursor-pointer ${
                                   allEnabled
-                                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700'
-                                    : 'bg-sky-600 hover:bg-sky-700 text-white shadow-xs'
+                                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700'
+                                    : 'bg-[#07617D] hover:bg-[#054d63] text-white shadow-xs'
                                 }`}
                               >
                                 {allEnabled ? 'Disable All' : 'Enable All'}
@@ -1365,7 +1365,7 @@ const UserAccessControl = () => {
                                     aria-labelledby={`feat-label-${feat.key}`}
                                     onClick={() => handleToggleFeature(feat.key)}
                                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                                      isAllowed ? 'bg-sky-500 shadow-sm shadow-sky-500/25' : 'bg-slate-200 dark:bg-slate-700'
+                                      isAllowed ? 'bg-[#07617D] shadow-sm shadow-[#07617D]/25' : 'bg-slate-200 dark:bg-slate-700'
                                     }`}
                                   >
                                     <span
@@ -1450,19 +1450,19 @@ const UserAccessControl = () => {
                 {/* Bottom Sticky Save CTA */}
                 <div className="sticky bottom-4 z-30 bg-white/95 dark:bg-[#1E293B]/95 backdrop-blur-xl px-5 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-2">
-                    {hasChanges ? (
-                      <span className="text-amber-600 dark:text-amber-400 font-bold flex items-center gap-1.5 animate-pulse">
+                      {hasChanges ? (
+                      <span className="text-[#07617D] dark:text-[#7DD3E8] font-bold flex items-center gap-1.5 animate-pulse">
                         <AlertCircle className="w-3.5 h-3.5" />
                         <span>Unsaved policy changes pending enforcement</span>
                       </span>
                     ) : isCustom ? (
-                      <span className="text-sky-600 dark:text-sky-400 font-bold flex items-center gap-1.5">
+                      <span className="text-[#07617D] dark:text-[#7DD3E8] font-bold flex items-center gap-1.5">
                         <Sliders className="w-3.5 h-3.5" />
                         <span>Custom user policy override active ({getEnabledFeaturesCount(userPermissions)}/{totalFeaturesCount} features)</span>
                       </span>
                     ) : (
                       <span className="flex items-center gap-1.5">
-                        <BadgeCheck className="w-3.5 h-3.5 text-slate-400" />
+                        <BadgeCheck className="w-3.5 h-3.5 text-slate-500" />
                         <span>Using default {userRole} role policy</span>
                       </span>
                     )}
@@ -1473,7 +1473,7 @@ const UserAccessControl = () => {
                       <button
                         type="button"
                         onClick={handleDiscardChanges}
-                        className="px-4 py-2.5 rounded-[12px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition-all cursor-pointer"
+                        className="px-4 py-2.5 rounded-[12px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer"
                       >
                         Discard
                       </button>
@@ -1481,7 +1481,7 @@ const UserAccessControl = () => {
                     <button
                       onClick={handleSave}
                       disabled={submitting}
-                      className="px-6 py-2.5 rounded-[12px] bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold text-xs shadow-md shadow-sky-500/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-6 py-2.5 rounded-[12px] bg-[#07617D] hover:bg-[#054d63] text-white font-bold text-xs shadow-md shadow-[#07617D]/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Save className="w-4 h-4" />
                       <span>{submitting ? 'Applying Permissions...' : 'Save & Apply Permissions'}</span>
