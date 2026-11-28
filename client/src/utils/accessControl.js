@@ -37,7 +37,7 @@ export const FEATURE_MODULES = [
     features: [
       { key: 'view_leave_requests', label: 'View All Leave Requests', description: 'Access company-wide time-off applications' },
       { key: 'approve_reject_leaves', label: 'Approve & Reject Leave Requests', description: 'Make authorization decisions on pending leaves' },
-      { key: 'apply_behalf_leave', label: 'Apply Leave on Behalf of Staff', description: 'Submit time-off requests for other team members' },
+      { key: 'apply_behalf_leave', label: 'Request Leave on Behalf of Staff', description: 'Submit time-off requests for other team members' },
       { key: 'configure_leave_policies', label: 'Configure Leave Quotas & Policies', description: 'Set statutory leave rules, accruals, and carryovers' },
       { key: 'manage_company_holidays', label: 'Manage Public Holidays', description: 'Configure gazetted holidays and corporate calendar' },
     ],
@@ -65,7 +65,7 @@ export const FEATURE_MODULES = [
       { key: 'manage_candidate_pipeline', label: 'Manage Kanban Hiring Pipeline', description: 'Drag and advance candidates across hiring stages' },
       { key: 'review_resumes', label: 'Review Resumes & ATS Scores', description: 'Evaluate candidate dossiers and match ratings' },
       { key: 'schedule_interviews', label: 'Schedule Technical Interviews', description: 'Set panel interview meetings and scorecards' },
-      { key: 'manage_recruitment_taxonomy', label: 'Manage ATS Masters & Taxonomies', description: 'Configure categories, skills, locations, and job types' },
+      { key: 'manage_recruitment_taxonomy', label: 'Manage Recruitment Categories & Tags', description: 'Configure categories, skills, locations, and job types' },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const FEATURE_MODULES = [
     icon: 'Shield',
     features: [
       { key: 'manage_regional_settings', label: 'Configure Regional Localization', description: 'Set timezone, currency, date formatting, and company brand' },
-      { key: 'manage_user_access_control', label: 'Manage User Feature Permissions (Meta)', description: 'Grant or revoke feature permissions per employee' },
+      { key: 'manage_user_access_control', label: 'Manage User Feature Permissions', description: 'Grant or revoke feature permissions per employee' },
       { key: 'view_system_security_logs', label: 'View Security & Audit Trail Logs', description: 'Inspect login histories, permission alterations, and API keys' },
     ],
   },

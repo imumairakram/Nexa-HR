@@ -308,7 +308,7 @@ const Sidebar = ({ isCollapsed = false, toggleSidebar }) => {
 
                   {/* Submenu links */}
                   {!isCollapsed && isOpen && (
-                    <div className="pl-7 pr-1 py-1 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-5 my-1">
+                    <div className="pl-4 pr-1 py-1 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-7 my-1">
                       {item.children.map((child) => (
                         <NavLink
                           key={child.path}
@@ -478,7 +478,7 @@ const Sidebar = ({ isCollapsed = false, toggleSidebar }) => {
                       </button>
 
                       {isOpen && (
-                        <div className="pl-7 pr-1 py-1 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-5 my-1">
+                        <div className="pl-4 pr-1 py-1 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-7 my-1">
                           {item.children.map((child) => (
                             <NavLink
                               key={child.path}
