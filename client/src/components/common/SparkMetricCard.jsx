@@ -392,7 +392,7 @@ const SparkMetricCard = ({
         <div className="space-y-1 min-w-0 flex-1">
           <div className="flex items-center gap-1.5 min-w-0">
             <span
-              className={`text-xs font-semibold tracking-tight truncate ${
+              className={`text-xs font-semibold tracking-tight leading-snug ${
                 isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
               }`}
               title={typeof title === 'string' ? title : undefined}

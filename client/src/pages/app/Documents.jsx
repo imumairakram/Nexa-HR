@@ -1127,7 +1127,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
           variant="light"
           title="Company Handbooks"
           value={companyPolicies.length}
-          unit={companyPolicies.length === 1 ? 'Charter' : 'Charters'}
+          unit={companyPolicies.length === 1 ? 'Policy' : 'Policies'}
           badgeText={`${new Set(companyPolicies.map((p) => p.category)).size} Active Categories`}
           badgeType="positive"
           badgeIcon="up"
@@ -1140,7 +1140,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
 
         <SparkMetricCard
           variant="light"
-          title="Compliance State"
+          title="Compliance Rate"
           value={`${complianceRate}%`}
           unit="Verified"
           badgeText={`${verifiedCount}/${issuedDocs.length} Audited`}
@@ -1239,7 +1239,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
             ? 'Search by title, employee, ref, dept...'
             : 'Search policies by title, category, scope...'
         }
-        searchHint={activeTab === 'issued' ? 'type:offer_letter' : 'cat:governance'}
+        searchHint={activeTab === 'issued' ? 'Type: Offer Letter' : 'cat:governance'}
         filterTags={[
           ...(activeTab === 'issued' && typeFilter !== 'ALL'
             ? [{
@@ -1569,7 +1569,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
                   Issued Employee Documents & Agreements
                 </h3>
                 <p className="text-xs text-slate-400 dark:text-slate-400 font-medium mt-0.5">
-                  Complete directory of corporate offer letters, employment contracts, and increment letters issued to workforce members
+                  All offer letters, contracts, and increment letters issued to employees.
                 </p>
               </div>
             </div>
@@ -1655,13 +1655,13 @@ ${doc.description || 'This document serves as an official verified corporate rec
                   <table className="w-full text-left text-xs">
                     <thead className="bg-sky-50/40 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase font-black text-[10px] tracking-wider border-b border-sky-100/80 dark:border-slate-800">
                       <tr>
-                        <th className="py-3.5 px-6">Document Title & Ref</th>
-                        <th className="py-3.5 px-4">Recipient Employee</th>
-                        <th className="py-3.5 px-4">Classification</th>
-                        <th className="py-3.5 px-4">Department</th>
-                        <th className="py-3.5 px-4">Issue Date</th>
-                        <th className="py-3.5 px-4">Status</th>
-                        <th className="py-3.5 px-6 text-right">Actions</th>
+                        <th className="py-3.5 pl-5 pr-3">Document Title & Ref</th>
+                        <th className="py-3.5 px-3">Employee</th>
+                        <th className="py-3.5 px-3">Classification</th>
+                        <th className="py-3.5 px-3">Department</th>
+                        <th className="py-3.5 px-3">Issue Date</th>
+                        <th className="py-3.5 px-3">Status</th>
+                        <th className="py-3.5 pl-3 pr-5 text-right w-[170px]">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-medium">
@@ -1695,7 +1695,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
                                 <div className="font-bold text-slate-900 dark:text-white text-xs">
                                   {doc.employeeName || 'Company Team Member'}
                                 </div>
-                                <div className="text-[10px] text-slate-400 font-sans tabular-nums">
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans tabular-nums">
                                   {doc.employeeCode || doc.designation || 'Staff'}
                                 </div>
                               </div>
@@ -1729,7 +1729,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
                             </span>
                           </td>
 
-                          <td className="py-4 px-6 text-right whitespace-nowrap">
+                          <td className="py-4 pl-3 pr-5 text-right whitespace-nowrap w-[170px]">
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => setSelectedDoc(doc)}

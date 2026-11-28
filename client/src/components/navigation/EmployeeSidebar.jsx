@@ -120,7 +120,7 @@ const EmployeeSidebar = ({ isCollapsed = false, toggleSidebar }) => {
     { label: 'Announcements', path: '/employee/announcements', icon: Megaphone },
     { label: 'Company Holidays', path: '/employee/holidays', icon: Calendar },
     { label: 'Helpdesk & Support', path: '/employee/helpdesk', icon: LifeBuoy },
-    { label: 'Documents & Policies', path: '/employee/documents', icon: BookOpen },
+    { label: 'My Documents', path: '/employee/documents', icon: BookOpen },
     { label: 'My Profile', path: '/employee/profile', icon: User },
     { label: 'Settings', path: '/employee/settings', icon: Settings },
   ];

@@ -923,7 +923,7 @@ const EmployeeDocuments = () => {
         {/* Card 2: Light Card - Handbooks & Charters */}
         <SparkMetricCard
           variant="light"
-          title="Company Handbooks"
+          title="Handbooks"
           value={policies.length}
           unit={policies.length === 1 ? 'Policy' : 'Policies'}
           badgeText={policiesBadge.text}
@@ -944,7 +944,7 @@ const EmployeeDocuments = () => {
         {/* Card 3: Light Card - Authenticity & Compliance */}
         <SparkMetricCard
           variant="light"
-          title="Compliance State"
+          title="Compliance Status"
           value={`${complianceRate}%`}
           unit="Verified"
           badgeText={complianceBadge.text}
@@ -977,8 +977,41 @@ const EmployeeDocuments = () => {
       </div>
 
       {/* ========================================================================= */}
-      {/* 3. MODERN DYNAMIC REPOSITORY SEARCH & FILTER COMMAND BAR */}
+      {/* 3. PARENT VIEW SWITCHER (VAULT VS POLICIES) & SEARCH COMMAND BAR */}
       {/* ========================================================================= */}
+      <div className="flex items-center justify-between">
+        <div className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('personal');
+              setTypeFilter('ALL');
+            }}
+            className={`px-4 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'personal'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
+                : 'text-[#60718a] hover:text-slate-800 dark:text-slate-300 dark:hover:text-white'
+            }`}
+          >
+            Vault ({personalDocs.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('policies');
+              setTypeFilter('ALL');
+            }}
+            className={`px-4 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'policies'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
+                : 'text-[#60718a] hover:text-slate-800 dark:text-slate-300 dark:hover:text-white'
+            }`}
+          >
+            Policies ({policies.length})
+          </button>
+        </div>
+      </div>
+
       <ModernSearchBarSection
         statusTabs={
           activeTab === 'personal'
@@ -1094,7 +1127,7 @@ const EmployeeDocuments = () => {
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
-                  Personal Employment Vault & Certificates
+                  Personal Documents
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                   Your documents are securely encrypted for privacy and verified for authenticity.
@@ -1103,37 +1136,6 @@ const EmployeeDocuments = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              {/* Vault Switch Toggle */}
-              <div className="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab('personal');
-                    setTypeFilter('ALL');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeTab === 'personal'
-                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
-                      : 'text-[#60718a] hover:text-slate-800 dark:text-slate-300 dark:hover:text-white'
-                  }`}
-                >
-                  Vault ({personalDocs.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab('policies');
-                    setTypeFilter('ALL');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeTab === 'policies'
-                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
-                      : 'text-[#60718a] hover:text-slate-800 dark:text-slate-300 dark:hover:text-white'
-                  }`}
-                >
-                  Policies ({policies.length})
-                </button>
-              </div>
             </div>
           </div>
 
@@ -1203,13 +1205,13 @@ const EmployeeDocuments = () => {
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-slate-50/90 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase font-extrabold text-[10px] tracking-wider border-b border-slate-200/80 dark:border-slate-800">
                       <tr>
-                        <th className="py-3.5 px-6">Document Name & Ref</th>
-                        <th className="py-3.5 px-4">Category</th>
-                        <th className="py-3.5 px-4">Issuing Authority</th>
-                        <th className="py-3.5 px-4">Date Issued</th>
-                        <th className="py-3.5 px-4">File Size</th>
-                        <th className="py-3.5 px-4">Status</th>
-                        <th className="py-3.5 px-6 text-right">Actions</th>
+                        <th className="py-3.5 pl-5 pr-3">Document Name & Ref</th>
+                        <th className="py-3.5 px-3">Category</th>
+                        <th className="py-3.5 px-3">Issuing Authority</th>
+                        <th className="py-3.5 px-3">Date Issued</th>
+                        <th className="py-3.5 px-3">File Size</th>
+                        <th className="py-3.5 px-3">Status</th>
+                        <th className="py-3.5 pl-3 pr-5 text-right w-[160px]">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-medium">
@@ -1277,7 +1279,7 @@ const EmployeeDocuments = () => {
                               </span>
                             </td>
 
-                            <td className="py-4 px-6 text-right whitespace-nowrap">
+                            <td className="py-4 pl-3 pr-5 text-right whitespace-nowrap w-[160px]">
                               <div className="flex items-center justify-end gap-2">
                                 <button
                                   onClick={() => setSelectedDoc(doc)}
@@ -1402,37 +1404,6 @@ const EmployeeDocuments = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              {/* Vault Switch Toggle */}
-              <div className="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab('personal');
-                    setTypeFilter('ALL');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeTab === 'personal'
-                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
-                      : 'text-[#60718a] hover:text-slate-800 dark:text-slate-300 dark:hover:text-white'
-                  }`}
-                >
-                  Vault ({personalDocs.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab('policies');
-                    setTypeFilter('ALL');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeTab === 'policies'
-                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
-                      : 'text-[#60718a] hover:text-slate-800 dark:text-slate-300 dark:hover:text-white'
-                  }`}
-                >
-                  Policies ({policies.length})
-                </button>
-              </div>
             </div>
           </div>
 
@@ -1464,12 +1435,12 @@ const EmployeeDocuments = () => {
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-slate-50/80 dark:bg-slate-800/70 text-slate-400 dark:text-slate-400 uppercase font-black text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                       <tr>
-                        <th className="py-4 px-6">Handbook / Policy Title</th>
-                        <th className="py-4 px-4">Category</th>
-                        <th className="py-4 px-4">Version</th>
-                        <th className="py-4 px-4">Effective Date</th>
-                        <th className="py-4 px-4">Size</th>
-                        <th className="py-4 px-6 text-right">Actions</th>
+                        <th className="py-4 pl-5 pr-3">Handbook / Policy Title</th>
+                        <th className="py-4 px-3">Category</th>
+                        <th className="py-4 px-3">Version</th>
+                        <th className="py-4 px-3">Effective Date</th>
+                        <th className="py-4 px-3">Size</th>
+                        <th className="py-4 pl-3 pr-5 text-right w-[190px]">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-medium">
@@ -1517,7 +1488,7 @@ const EmployeeDocuments = () => {
                             </span>
                           </td>
 
-                          <td className="py-4 px-6 text-right whitespace-nowrap">
+                          <td className="py-4 pl-3 pr-5 text-right whitespace-nowrap w-[190px]">
                             <button
                               onClick={() => handleDownload(pol)}
                               className="px-4 py-1.5 rounded-[12px] bg-sky-50/70 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800/60 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-2xs transition-all active:scale-95"
