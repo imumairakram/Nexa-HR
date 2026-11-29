@@ -102,7 +102,7 @@
 
   /* Typography */
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
   --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
