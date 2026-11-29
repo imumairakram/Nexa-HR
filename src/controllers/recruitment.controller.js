@@ -1785,7 +1785,8 @@ const syncGmailScreening = async (req, res) => {
           const batchSummary = await processEmailBatch(emails);
           if (batchSummary && batchSummary.processed > 0) {
             console.log(`[AI ATS CONTROLLER] Background sync processed ${batchSummary.processed} candidates. Invalidating caches.`);
-            cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-stats', 'dashboard']);
+            cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
+            cacheService.invalidateByRoute('/recruitment');
           }
         }
       } catch (bgErr) {
@@ -1821,7 +1822,10 @@ const getAiScreeningStatus = async (req, res) => {
     const status = getSyncStatus();
     return res.status(200).json({
       success: true,
-      data: status,
+      data: {
+        ...status,
+        isSyncing: isSyncInProgress,
+      },
     });
   } catch (error) {
     return res.status(500).json({

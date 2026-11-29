@@ -79,22 +79,30 @@ async function processEmailApplication(email) {
     return { skipped: true, reason: 'Already processed', applicationId: existingByMessage.id };
   }
 
-  // 2. Locate CV attachment (PDF or DOCX)
+  // 2. Locate CV attachment (PDF or DOCX) or fall back to email body text
   const primaryAttachment = attachments && attachments[0];
-  if (!primaryAttachment || !primaryAttachment.buffer) {
-    console.warn(`[ATS PIPELINE] Email ${messageId} has no attachments. Marking ignored.`);
+  let parsed;
+  if (primaryAttachment && primaryAttachment.buffer) {
+    // 3. Parse resume buffer & upload to Cloudinary
+    console.log(`[ATS PIPELINE] Parsing CV attachment "${primaryAttachment.filename}" (${primaryAttachment.size} bytes)...`);
+    parsed = await parseResume({
+      buffer: primaryAttachment.buffer,
+      filename: primaryAttachment.filename,
+      mimetype: primaryAttachment.mimeType,
+    });
+  } else if (bodyText && bodyText.trim().length >= 80) {
+    console.log(`[ATS PIPELINE] No attachment found for ${messageId}; using email body text (${bodyText.trim().length} chars).`);
+    parsed = {
+      text: bodyText.trim(),
+      parseStatus: 'OK',
+      resumeUrl: null,
+    };
+  } else {
+    console.warn(`[ATS PIPELINE] Email ${messageId} has no attachments or resume text. Marking ignored.`);
     syncTelemetry.ignoredCount++;
     await markEmailAsIgnored(messageId, 'No valid CV attachment');
     return { skipped: true, reason: 'No valid CV attachment' };
   }
-
-  // 3. Parse resume buffer & upload to Cloudinary
-  console.log(`[ATS PIPELINE] Parsing CV attachment "${primaryAttachment.filename}" (${primaryAttachment.size} bytes)...`);
-  const parsed = await parseResume({
-    buffer: primaryAttachment.buffer,
-    filename: primaryAttachment.filename,
-    mimetype: primaryAttachment.mimeType,
-  });
 
   // 4. Retrieve all ACTIVE jobs for requisition matching
   const activeJobs = await prisma.jobOpening.findMany({
@@ -146,7 +154,8 @@ async function processEmailApplication(email) {
     syncTelemetry.unmatchedCount++;
     syncTelemetry.processedCount++;
     await markEmailAsProcessed(messageId);
-    cacheService.invalidateTags(['recruitment', 'dashboard']);
+    cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
+    cacheService.invalidateByRoute('/recruitment');
 
     return { success: true, status: 'UNMATCHED', application };
   }
@@ -183,7 +192,8 @@ async function processEmailApplication(email) {
     syncTelemetry.errorCount++;
     syncTelemetry.processedCount++;
     await markEmailAsProcessed(messageId);
-    cacheService.invalidateTags(['recruitment', 'dashboard']);
+    cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
+    cacheService.invalidateByRoute('/recruitment');
 
     return { success: true, status: 'ERROR', application };
   }
@@ -227,7 +237,8 @@ async function processEmailApplication(email) {
     syncTelemetry.errorCount++;
     syncTelemetry.processedCount++;
     await markEmailAsProcessed(messageId);
-    cacheService.invalidateTags(['recruitment', 'dashboard']);
+    cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
+    cacheService.invalidateByRoute('/recruitment');
 
     return { success: false, status: 'ERROR', application, error: aiErr.message };
   }
@@ -336,7 +347,7 @@ async function processEmailApplication(email) {
   }
 
   // 11. Invalidate cache so Jobs Workspace and ATS Pipeline update immediately
-  cacheService.invalidateTags(['recruitment', 'dashboard']);
+  cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
   cacheService.invalidateByRoute('/recruitment');
 
   // 12. Mark email as processed in Gmail

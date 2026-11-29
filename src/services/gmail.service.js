@@ -9,7 +9,7 @@ const GMAIL_SCOPES = [
 const PROCESSED_LABEL_NAME = 'NexaHR-Processed';
 const IGNORED_LABEL_NAME = 'NexaHR-Ignored';
 const DEFAULT_GMAIL_SEARCH_QUERY =
-  'is:unread has:attachment -label:NexaHR-Processed -label:NexaHR-Ignored -from:mailer-daemon -from:postmaster -from:me -subject:("Delivery Status Notification") -subject:("Undeliverable")';
+  'newer_than:30d -label:NexaHR-Processed -label:NexaHR-Ignored -from:mailer-daemon -from:postmaster -from:me -subject:("Delivery Status Notification") -subject:("Undeliverable")';
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
 
 let cronTask = null;
@@ -411,8 +411,8 @@ async function fetchApplicationEmails({ maxResults = 10 } = {}) {
         }
       }
 
-      // Only include emails that have at least one valid CV attachment (<= 10MB)
-      if (loadedAttachments.length > 0) {
+      // Include emails with a valid CV attachment OR substantial inline resume/application text
+      if (loadedAttachments.length > 0 || (bodyText && bodyText.trim().length >= 80)) {
         emails.push({
           messageId: message.id,
           threadId: message.threadId,
@@ -424,9 +424,9 @@ async function fetchApplicationEmails({ maxResults = 10 } = {}) {
           attachments: loadedAttachments,
         });
       } else {
-        // If no valid PDF/DOCX attachment found, mark as ignored so we don't inspect repeatedly and don't spend AI tokens
-        console.log(`[GMAIL SERVICE] Email "${subject}" (${message.id}) has no valid PDF/DOCX attachment (<= 10MB). Marking ignored.`);
-        await markEmailAsIgnored(message.id, 'No valid PDF/DOCX attachment');
+        // If no valid PDF/DOCX attachment and no substantial body text, mark as ignored
+        console.log(`[GMAIL SERVICE] Email "${subject}" (${message.id}) has no valid PDF/DOCX attachment or resume text. Marking ignored.`);
+        await markEmailAsIgnored(message.id, 'No valid PDF/DOCX attachment or resume text');
       }
     } catch (msgErr) {
       console.error(`[GMAIL SERVICE] Error inspecting email message ${item.id}:`, msgErr.message);

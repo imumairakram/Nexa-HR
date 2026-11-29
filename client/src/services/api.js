@@ -883,7 +883,9 @@ export const api = {
 
   getJobApplications: async (params = {}) => {
     const query = new URLSearchParams(params).toString();
-    return await fetchAPI(`/recruitment/applications${query ? `?${query}` : ''}`);
+    return await fetchAPI(`/recruitment/applications${query ? `?${query}` : ''}`, {
+      bypassCache: params.fresh === 'true',
+    });
   },
 
   getJobApplicationById: async (id) => {
@@ -940,11 +942,11 @@ export const api = {
   },
 
   getAiScreeningStatus: async () => {
-    return await fetchAPI('/recruitment/ai-screening/status');
+    return await fetchAPI('/recruitment/ai-screening/status', { bypassCache: true });
   },
 
   getAiScreenedOutApplications: async () => {
-    return await fetchAPI('/recruitment/ai-screening/screened-out');
+    return await fetchAPI('/recruitment/ai-screening/screened-out', { bypassCache: true });
   },
 
   overrideAiApplication: async (id) => {

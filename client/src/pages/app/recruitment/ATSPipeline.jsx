@@ -151,12 +151,13 @@ const ATSPipeline = () => {
         setLoading(false);
       });
 
-      // 2. Fetch interviews, employees, departments in parallel without holding back the Kanban
+      // 2. Fetch interviews, employees, departments, and screened-out count in parallel without holding back the Kanban
       Promise.allSettled([
         api.getJobInterviews(),
         api.getEmployees(),
         api.getDepartments(),
-      ]).then(([ivsRes, empRes, deptRes]) => {
+        api.getAiScreenedOutApplications(),
+      ]).then(([ivsRes, empRes, deptRes, screenedRes]) => {
         if (ivsRes.status === 'fulfilled' && ivsRes.value?.success && ivsRes.value.data?.interviews) {
           setInterviews(ivsRes.value.data.interviews);
         }
@@ -172,6 +173,10 @@ const ATSPipeline = () => {
         }
         if (deptRes.status === 'fulfilled' && deptRes.value?.data?.departments) {
           setDepartments(deptRes.value.data.departments);
+        }
+        if (screenedRes.status === 'fulfilled' && screenedRes.value?.success && screenedRes.value.data?.applications) {
+          setScreenedOutCandidates(screenedRes.value.data.applications);
+          setScreenedOutCount(screenedRes.value.data.applications.length);
         }
       });
 
@@ -431,10 +436,17 @@ const ATSPipeline = () => {
               clearInterval(interval);
               setIsSyncingGmail(false);
               showToast('Gmail ATS sync completed!');
-              // Re-fetch fresh applications
-              const freshRes = await api.getJobApplications({ fresh: 'true' });
-              if (freshRes?.success && freshRes.data?.applications) {
-                setCandidates(freshRes.data.applications);
+              // Re-fetch both active pipeline & screened-out applications
+              const [freshRes, screenedRes] = await Promise.allSettled([
+                api.getJobApplications({ fresh: 'true' }),
+                api.getAiScreenedOutApplications(),
+              ]);
+              if (freshRes.status === 'fulfilled' && freshRes.value?.success && freshRes.value.data?.applications) {
+                setCandidates(freshRes.value.data.applications);
+              }
+              if (screenedRes.status === 'fulfilled' && screenedRes.value?.success && screenedRes.value.data?.applications) {
+                setScreenedOutCandidates(screenedRes.value.data.applications);
+                setScreenedOutCount(screenedRes.value.data.applications.length);
               }
             } else if (pollCount > 24) {
               clearInterval(interval);
