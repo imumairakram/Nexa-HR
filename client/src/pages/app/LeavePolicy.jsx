@@ -482,19 +482,24 @@ const LeavePolicy = () => {
       ) : filteredPolicies.length > 0 ? (
         viewMode === 'list' ? (
           <div className="bg-white dark:bg-[#1E293B] rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800 overflow-hidden">
-            <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Active Leave Policies</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400">Rules applied to employee leave allowances and balances.</p>
+            <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                  <CalendarDays className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Active Leave Policies</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Rules applied to employee leave allowances and balances.</p>
+                </div>
               </div>
-              <span className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/70 border border-sky-200/80 dark:border-sky-800/80 px-3 py-1 rounded-[12px] w-fit">
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
                 {filteredPolicies.length} {filteredPolicies.length === 1 ? 'Policy' : 'Policies'}
               </span>
             </div>
 
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-sky-50/40 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase font-black text-[10px] tracking-wider border-b border-sky-100/80 dark:border-slate-800">
+                <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                   <tr>
                     <th className="py-3.5 pl-6 pr-3">Policy Name & Code</th>
                     <th className="py-3.5 px-3">Description</th>

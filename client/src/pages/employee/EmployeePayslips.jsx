@@ -445,8 +445,8 @@ const EmployeePayslips = () => {
               </div>
             </div>
 
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
-              {filteredPayslips.length} Cycles Logged
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
+              {filteredPayslips.length} Records
             </span>
           </div>
 
@@ -646,6 +646,17 @@ const EmployeePayslips = () => {
                     })}
                   </tbody>
                 </table>
+              </div>
+
+              {/* Table Bottom Summary Strip */}
+              <div className="px-6 py-3.5 bg-slate-50/80 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="font-medium">
+                  Showing{' '}
+                  <span className="font-bold text-slate-800 dark:text-slate-200">
+                    {filteredPayslips.length}
+                  </span>{' '}
+                  records
+                </div>
               </div>
             </>
         ) : (

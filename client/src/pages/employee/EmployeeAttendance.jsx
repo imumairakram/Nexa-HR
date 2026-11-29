@@ -667,7 +667,7 @@ const EmployeeAttendance = () => {
                       </span>
                     )}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                     {isCurrentMonth
                       ? 'A detailed log of your activity for this month.'
                       : `A detailed log of your activity for ${selectedMonthLabel}.`}

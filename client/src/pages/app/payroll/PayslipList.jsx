@@ -363,6 +363,25 @@ const PayslipList = () => {
         <TableSkeleton rows={6} cols={8} />
       ) : (
         <div className="bg-white dark:bg-[#1E293B] rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+              <FileText className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                Employee Payslips & Statements
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                Monthly salary disbursements, tax deductions, and printable statements
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
+            {filtered.length} {filtered.length === 1 ? 'Payslip' : 'Payslips'}
+          </span>
+        </div>
+
         {/* Mobile Responsive Grid View (Hidden on Desktop) */}
         <div className="block md:hidden p-3.5 sm:p-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

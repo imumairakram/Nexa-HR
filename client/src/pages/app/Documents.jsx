@@ -1559,25 +1559,23 @@ ${doc.description || 'This document serves as an official verified corporate rec
       {/* ========================================================================= */}
       {activeTab === 'issued' && (
         <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-sky-100 dark:border-slate-800 overflow-hidden">
-          <div className="p-5 sm:p-6 border-b border-sky-100/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-sky-50/50 via-white to-white dark:from-sky-950/20 dark:via-slate-900 dark:to-slate-900">
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-200/70 dark:border-sky-800/60 flex items-center justify-center shrink-0 shadow-2xs">
+          <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                   Issued Employee Documents & Agreements
                 </h3>
-                <p className="text-xs text-slate-400 dark:text-slate-400 font-medium mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                   All offer letters, contracts, and increment letters issued to employees.
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/70 border border-sky-200/80 dark:border-sky-800/80 px-3 py-1 rounded-[12px]">
-                {filteredIssuedDocs.length} {filteredIssuedDocs.length === 1 ? 'Record' : 'Records'}
-              </span>
-            </div>
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
+              {filteredIssuedDocs.length} {filteredIssuedDocs.length === 1 ? 'Record' : 'Records'}
+            </span>
           </div>
 
           {loading ? (

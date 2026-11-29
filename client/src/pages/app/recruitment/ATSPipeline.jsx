@@ -623,6 +623,24 @@ const handleViewResume = async (candidateId) => {
           {/* VIEW 2: INTERVIEW SCHEDULES LIST */}
           {currentView === 'interviews' && (
             <div className="bg-white dark:bg-[#1E293B] rounded-[32px] border border-slate-100 dark:border-slate-800 shadow-soft overflow-hidden">
+              <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <Video className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                      Interview Schedules
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                      Upcoming and completed candidate interview rounds
+                    </p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
+                  {interviews.length} Records
+                </span>
+              </div>
               {/* Mobile Responsive Grid View (Hidden on Desktop) */}
               <div className="block md:hidden p-3.5 sm:p-4">
                 {interviews.length > 0 ? (
@@ -687,8 +705,8 @@ const handleViewResume = async (candidateId) => {
               {/* Desktop Table View (Hidden on Mobile) */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
+                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                    <tr>
                       <th className="py-4 px-6">Candidate & Target Position</th>
                       <th className="py-4 px-6">Lead Interviewer</th>
                       <th className="py-4 px-6">Date & Schedule</th>
@@ -757,16 +775,39 @@ const handleViewResume = async (candidateId) => {
                   </tbody>
                 </table>
               </div>
+              <div className="px-6 py-3.5 bg-slate-50/80 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="font-medium">
+                  Showing <span className="font-bold text-slate-800 dark:text-slate-200">{interviews.length}</span> records
+                </div>
+              </div>
             </div>
           )}
 
           {/* VIEW 3: ALL CANDIDATES ROSTER TABLE (Desktop Only) */}
           {currentView === 'table' && (
             <div className="hidden md:block bg-white dark:bg-[#1E293B] rounded-[32px] border border-slate-100 dark:border-slate-800 shadow-soft overflow-hidden">
+              <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <Users className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                      Candidates Roster
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                      All active talent pipeline candidates
+                    </p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-[12px] self-start md:self-auto shrink-0">
+                  {filteredCandidates.length} Records
+                </span>
+              </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
+                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                    <tr>
                       <th className="py-4 px-6">Candidate & Role</th>
                       <th className="py-4 px-6">Department</th>
                       <th className="py-4 px-6">Experience & Rating</th>
@@ -835,6 +876,11 @@ const handleViewResume = async (candidateId) => {
                     )}
                   </tbody>
                 </table>
+              </div>
+              <div className="px-6 py-3.5 bg-slate-50/80 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="font-medium">
+                  Showing <span className="font-bold text-slate-800 dark:text-slate-200">{filteredCandidates.length}</span> records
+                </div>
               </div>
             </div>
           )}
