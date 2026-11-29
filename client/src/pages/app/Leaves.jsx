@@ -37,6 +37,25 @@ const getInitials = (firstName = '', lastName = '') => {
   return f + l || 'EM';
 };
 
+const getAvatarUrl = (emp) => {
+  if (!emp) return null;
+  if (emp.avatar && typeof emp.avatar === 'string' && emp.avatar.trim() !== '' && !emp.avatar.includes('unsplash')) {
+    return emp.avatar;
+  }
+  if (emp.profile?.avatarUrl && typeof emp.profile.avatarUrl === 'string' && emp.profile.avatarUrl.trim() !== '' && !emp.profile.avatarUrl.includes('unsplash')) {
+    return emp.profile.avatarUrl;
+  }
+  if (emp.id) {
+    try {
+      const scoped = localStorage.getItem(`user_avatar_${emp.id}`);
+      if (scoped && typeof scoped === 'string' && scoped.trim() !== '' && !scoped.includes('unsplash')) {
+        return scoped;
+      }
+    } catch {}
+  }
+  return null;
+};
+
 const parseDateInfo = (dateStr) => {
   if (!dateStr) return { monthShort: 'DAY', dayNum: '--', formatted: '--', weekday: '' };
   try {
@@ -719,9 +738,17 @@ const Leaves = () => {
           {selectedEmployee !== 'ALL' && activeEmployeeObj && (
             <div className="p-4 sm:p-5 bg-gradient-to-r from-sky-50/70 via-blue-50/40 to-slate-50/60 dark:from-sky-950/40 dark:via-blue-950/20 dark:to-slate-800/40 border-b border-sky-200/60 dark:border-sky-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white font-black text-sm flex items-center justify-center shadow-md shadow-sky-500/20 border-2 border-white dark:border-slate-800">
-                  {getInitials(activeEmployeeObj.firstName, activeEmployeeObj.lastName)}
-                </div>
+                {getAvatarUrl(activeEmployeeObj) ? (
+                  <img
+                    src={getAvatarUrl(activeEmployeeObj)}
+                    alt={activeEmployeeObj.fullName || activeEmployeeObj.firstName}
+                    className="w-12 h-12 rounded-full object-cover shadow-md shadow-sky-500/20 border-2 border-white dark:border-slate-800 shrink-0"
+                  />
+                ) : (
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 text-white font-black text-sm flex items-center justify-center shadow-md shadow-sky-500/20 border-2 border-white dark:border-slate-800 shrink-0">
+                    {getInitials(activeEmployeeObj.firstName, activeEmployeeObj.lastName)}
+                  </div>
+                )}
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
@@ -784,6 +811,8 @@ const Leaves = () => {
                       const startInfo = parseDateInfo(req.startDate);
                       const daysCount = calculateLeaveDays(req);
                       const dateRangeText = formatDateRange(req.startDate, req.endDate);
+                      const matchedEmp = employees.find((e) => e.id === (req.user?.id || req.userId));
+                      const avatarUrl = getAvatarUrl(req.user) || getAvatarUrl(matchedEmp);
 
                       return (
                         <tr
@@ -794,9 +823,17 @@ const Leaves = () => {
                           {selectedEmployee === 'ALL' && (
                             <td className="py-4 px-6 font-bold text-slate-900 dark:text-white">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 border border-white dark:border-slate-800 shadow-2xs">
-                                  {getInitials(req.user?.firstName, req.user?.lastName)}
-                                </div>
+                                {avatarUrl ? (
+                                  <img
+                                    src={avatarUrl}
+                                    alt={`${req.user?.firstName || ''} ${req.user?.lastName || ''}`}
+                                    className="w-8 h-8 rounded-full object-cover shrink-0 border border-white dark:border-slate-800 shadow-2xs"
+                                  />
+                                ) : (
+                                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 border border-white dark:border-slate-800 shadow-2xs">
+                                    {getInitials(req.user?.firstName, req.user?.lastName)}
+                                  </div>
+                                )}
                                 <div className="min-w-0">
                                   <button
                                     type="button"
