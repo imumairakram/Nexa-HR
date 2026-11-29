@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import AppPageHeader from '../../components/navigation/AppPageHeader';
 import SparkMetricCard from '../../components/common/SparkMetricCard';
+import ModernSearchBarSection from '../../components/common/ModernSearchBarSection';
 import { LeaveCardSkeleton } from '../../components/common/Skeleton';
 import LeavePolicyCard, { getPolicyIcon, isPaidPolicy } from './LeavePolicyCard';
 import {
@@ -28,6 +29,11 @@ const LeavePolicy = () => {
   const [submitting, setSubmitting] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [activeSort, setActiveSort] = useState('name');
+  const [sortOrder, setSortOrder] = useState('asc');
+  const [viewMode, setViewMode] = useState('grid');
 
   // View / Read Policy State
   const [viewingPolicy, setViewingPolicy] = useState(null);
@@ -256,6 +262,42 @@ const LeavePolicy = () => {
     return Math.round(totalDays / policies.length);
   }, [policies]);
 
+  const filteredPolicies = useMemo(() => {
+    let list = policies.filter((p) => {
+      const q = searchQuery.toLowerCase();
+      const matchesSearch =
+        !q ||
+        (p.name || '').toLowerCase().includes(q) ||
+        (p.code || '').toLowerCase().includes(q) ||
+        (p.description || '').toLowerCase().includes(q);
+      const isPaid = isPaidPolicy(p);
+      const matchesStatus =
+        statusFilter === 'ALL' ||
+        (statusFilter === 'PAID' && isPaid) ||
+        (statusFilter === 'UNPAID' && !isPaid);
+      return matchesSearch && matchesStatus;
+    });
+
+    list.sort((a, b) => {
+      let valA, valB;
+      if (activeSort === 'days') {
+        valA = a.days || 0;
+        valB = b.days || 0;
+      } else if (activeSort === 'type') {
+        valA = isPaidPolicy(a) ? 1 : 0;
+        valB = isPaidPolicy(b) ? 1 : 0;
+      } else {
+        valA = (a.name || '').toLowerCase();
+        valB = (b.name || '').toLowerCase();
+      }
+      if (valA < valB) return sortOrder === 'asc' ? -1 : 1;
+      if (valA > valB) return sortOrder === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return list;
+  }, [policies, searchQuery, statusFilter, activeSort, sortOrder]);
+
   const policySparkData = useMemo(() => {
     const total = policies.length;
     return [
@@ -383,38 +425,199 @@ const LeavePolicy = () => {
           loading={loading}
         />
       </div>
-      <div className="bg-white dark:bg-[#1E293B] rounded-3xl p-4 sm:p-6 shadow-soft border border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <div>
-          <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Active Leave Policies</h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400">Rules applied to employee leave allowances and balances.</p>
-        </div>
-
-        <button
-          onClick={() => setIsAddOpen(true)}
-          className="px-5 py-2.5 bg-[#076d8a] hover:bg-[#065a73] text-white text-xs font-bold rounded-[12px] flex items-center gap-1.5 shadow-md shadow-sky-900/20 cursor-pointer transition-all hover:scale-105"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Leave Policy</span>
-        </button>
-      </div>
 
       {/* ========================================================================= */}
-      {/* 3. POLICY CARDS GRID */}
+      {/* 2B. MODERN SEARCH, FILTER & VIEW SWITCHER TOOLBAR */}
+      {/* ========================================================================= */}
+      <ModernSearchBarSection
+        statusTabs={[
+          { key: 'ALL', label: 'All', count: policies.length },
+          { key: 'PAID', label: 'Paid', count: paidPoliciesCount },
+          { key: 'UNPAID', label: 'Unpaid', count: policies.length - paidPoliciesCount },
+        ]}
+        activeStatus={statusFilter}
+        onStatusChange={setStatusFilter}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search leave policies by name, code, or description..."
+        filterTags={
+          statusFilter !== 'ALL'
+            ? [{ key: 'status', label: `type: ${statusFilter.toLowerCase()}` }]
+            : []
+        }
+        onRemoveTag={(tagKey) => {
+          if (tagKey === 'status') setStatusFilter('ALL');
+        }}
+        sortOptions={[
+          { key: 'name', label: 'Policy Name' },
+          { key: 'days', label: 'Annual Quota' },
+          { key: 'type', label: 'Compensation' },
+        ]}
+        activeSort={activeSort}
+        sortOrder={sortOrder}
+        onSortChange={(key, order) => {
+          setActiveSort(key);
+          setSortOrder(order);
+        }}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+        showFilterButton={false}
+        actionButton={
+          <button
+            type="button"
+            onClick={() => setIsAddOpen(true)}
+            className="px-4 py-2 bg-[#076d8a] hover:bg-[#065a73] text-white text-xs font-bold rounded-[12px] inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Add Leave Policy</span>
+          </button>
+        }
+      />
+
+      {/* ========================================================================= */}
+      {/* 3. POLICY LIST TABLE & GRID VIEWS */}
       {/* ========================================================================= */}
       {loading ? (
         <LeaveCardSkeleton count={6} />
-      ) : policies.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-          {policies.map((p) => (
-            <LeavePolicyCard
-              key={p.id}
-              policy={p}
-              onView={(policy) => setViewingPolicy(policy)}
-              onEdit={(policy) => openEditModal(policy)}
-              onDelete={(policy) => setDeletingPolicy(policy)}
-            />
-          ))}
-        </div>
+      ) : filteredPolicies.length > 0 ? (
+        viewMode === 'list' ? (
+          <div className="bg-white dark:bg-[#1E293B] rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800 overflow-hidden">
+            <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Active Leave Policies</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">Rules applied to employee leave allowances and balances.</p>
+              </div>
+              <span className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/70 border border-sky-200/80 dark:border-sky-800/80 px-3 py-1 rounded-[12px] w-fit">
+                {filteredPolicies.length} {filteredPolicies.length === 1 ? 'Policy' : 'Policies'}
+              </span>
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-sky-50/40 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase font-black text-[10px] tracking-wider border-b border-sky-100/80 dark:border-slate-800">
+                  <tr>
+                    <th className="py-3.5 pl-6 pr-3">Policy Name & Code</th>
+                    <th className="py-3.5 px-3">Description</th>
+                    <th className="py-3.5 px-3">Annual Allowance</th>
+                    <th className="py-3.5 px-3">Compensation</th>
+                    <th className="py-3.5 pl-3 pr-6 text-right w-[150px]">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-medium">
+                  {filteredPolicies.map((p) => {
+                    const paid = isPaidPolicy(p);
+                    const PolicyIcon = getPolicyIcon(p.name);
+                    return (
+                      <tr
+                        key={p.id}
+                        className="hover:bg-sky-50/30 dark:hover:bg-slate-800/40 transition-colors group"
+                      >
+                        <td className="py-4 pl-6 pr-3 whitespace-nowrap">
+                          <div className="flex items-center gap-3">
+                            <div className="w-9 h-9 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0 border border-sky-200/70 dark:border-sky-800/60">
+                              <PolicyIcon className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                onClick={() => setViewingPolicy(p)}
+                                className="font-extrabold text-slate-900 dark:text-white text-xs hover:text-sky-700 dark:hover:text-sky-300 transition-colors cursor-pointer text-left"
+                              >
+                                {p.name}
+                              </button>
+                              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-bold uppercase">
+                                {p.code || 'POLICY'}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+
+                        <td className="py-4 px-3 max-w-md">
+                          <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug">
+                            {p.description}
+                          </p>
+                        </td>
+
+                        <td className="py-4 px-3 whitespace-nowrap font-sans tabular-nums">
+                          <span className="font-extrabold text-slate-900 dark:text-white text-xs">
+                            {p.days}
+                          </span>{' '}
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">days / year</span>
+                        </td>
+
+                        <td className="py-4 px-3 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-[10px] text-[10px] font-bold border ${
+                              paid
+                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                            }`}
+                          >
+                            {paid ? '100% Paid' : 'Unpaid'}
+                          </span>
+                        </td>
+
+                        <td className="py-4 pl-3 pr-6 text-right whitespace-nowrap w-[150px]">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setViewingPolicy(p)}
+                              className="p-2 rounded-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950 hover:text-sky-700 dark:hover:text-sky-300 transition-all cursor-pointer"
+                              title="View Policy"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openEditModal(p)}
+                              className="p-2 rounded-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950 hover:text-sky-700 dark:hover:text-sky-300 transition-all cursor-pointer"
+                              title="Edit Policy"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeletingPolicy(p)}
+                              className="p-2 rounded-[10px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-600 dark:hover:text-rose-400 transition-all cursor-pointer"
+                              title="Delete Policy"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile fallback inside list mode */}
+            <div className="p-4 grid grid-cols-1 gap-4 md:hidden">
+              {filteredPolicies.map((p) => (
+                <LeavePolicyCard
+                  key={p.id}
+                  policy={p}
+                  onView={(policy) => setViewingPolicy(policy)}
+                  onEdit={(policy) => openEditModal(policy)}
+                  onDelete={(policy) => setDeletingPolicy(policy)}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+            {filteredPolicies.map((p) => (
+              <LeavePolicyCard
+                key={p.id}
+                policy={p}
+                onView={(policy) => setViewingPolicy(policy)}
+                onEdit={(policy) => openEditModal(policy)}
+                onDelete={(policy) => setDeletingPolicy(policy)}
+              />
+            ))}
+          </div>
+        )
       ) : (
         <div className="flex flex-col items-center justify-center p-12 text-center bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
           <div className="w-14 h-14 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4 border border-sky-100 dark:border-sky-900/40">
