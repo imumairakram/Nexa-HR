@@ -504,9 +504,9 @@ function startGmailPolling(onBatchReady) {
   const cronExpr = process.env.GMAIL_POLL_CRON || '*/5 * * * *'; // Default every 5 minutes
   console.log(`[GMAIL ATS] Background polling scheduled with cron "${cronExpr}"`);
 
-  cronTask = cron.schedule(cronExpr, async () => {
+  const runSyncCycle = async (label = 'scheduled') => {
     try {
-      console.log(`[${new Date().toISOString()}] [GMAIL ATS] Checking HR inbox for new application emails...`);
+      console.log(`[${new Date().toISOString()}] [GMAIL ATS] (${label}) Checking HR inbox for new application emails...`);
       const emails = await fetchApplicationEmails({ maxResults: 10 });
       if (emails.length > 0 && typeof onBatchReady === 'function') {
         console.log(`[GMAIL ATS] Found ${emails.length} new application email(s). Triggering ATS pipeline.`);
@@ -515,9 +515,16 @@ function startGmailPolling(onBatchReady) {
         console.log('[GMAIL ATS] No new candidate application emails found.');
       }
     } catch (cronErr) {
-      console.error('[GMAIL ATS] Error during background polling cycle:', cronErr.message);
+      console.error(`[GMAIL ATS] Error during ${label} polling cycle:`, cronErr.message);
     }
-  });
+  };
+
+  // Run an initial check shortly after server startup so redeploys/restarts pick up pending emails immediately
+  setTimeout(() => {
+    runSyncCycle('startup');
+  }, 8000);
+
+  cronTask = cron.schedule(cronExpr, () => runSyncCycle('scheduled'));
 
   return cronTask;
 }
