@@ -5,6 +5,7 @@ import {
   LayoutGrid,
   ShieldCheck,
   ChevronDown,
+  RefreshCw,
 } from 'lucide-react';
 
 /**
@@ -24,6 +25,8 @@ const PipelineToolbar = ({
   interviewsCount = 0,
   screenedOutCount = 0,
   onOpenScreenedOut,
+  onSyncGmail,
+  isSyncingGmail = false,
 }) => {
   return (
     <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 w-full">
@@ -110,6 +113,20 @@ const PipelineToolbar = ({
             {screenedOutCount}
           </span>
         </button>
+
+        {/* Sync Gmail Inbox Button */}
+        {onSyncGmail && (
+          <button
+            type="button"
+            onClick={onSyncGmail}
+            disabled={isSyncingGmail}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] text-xs font-semibold border border-[#DCE6EA] dark:border-[#223840] bg-white dark:bg-[#112229] text-[#0E2A33] dark:text-[#E6F2F5] hover:bg-[#F5F8F9] dark:hover:bg-[#0D1B21] transition-all cursor-pointer whitespace-nowrap shadow-2xs shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+            title="Fetch new candidate emails from Gmail and run AI screening"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 text-[#087A9B] ${isSyncingGmail ? 'animate-spin' : ''}`} />
+            <span>{isSyncingGmail ? 'Syncing...' : 'Sync Gmail'}</span>
+          </button>
+        )}
       </div>
     </div>
   );

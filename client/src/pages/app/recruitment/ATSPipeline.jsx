@@ -562,6 +562,8 @@ const handleViewResume = async (candidateId) => {
         interviewsCount={interviews.length}
         screenedOutCount={screenedOutCount || screenedOutCandidates.length}
         onOpenScreenedOut={handleOpenScreenedOut}
+        onSyncGmail={handleSyncGmail}
+        isSyncingGmail={isSyncingGmail}
       />
 
       {/* ========================================================================= */}
