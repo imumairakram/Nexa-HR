@@ -484,9 +484,6 @@ const LeavePolicy = () => {
           <div className="bg-white dark:bg-[#1E293B] rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800 overflow-hidden">
             <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
-                  <CalendarDays className="w-5 h-5" />
-                </div>
                 <div>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Active Leave Policies</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Rules applied to employee leave allowances and balances.</p>
@@ -511,28 +508,22 @@ const LeavePolicy = () => {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-medium">
                   {filteredPolicies.map((p) => {
                     const paid = isPaidPolicy(p);
-                    const PolicyIcon = getPolicyIcon(p.name);
                     return (
                       <tr
                         key={p.id}
                         className="hover:bg-sky-50/30 dark:hover:bg-slate-800/40 transition-colors group"
                       >
                         <td className="py-4 pl-6 pr-3 whitespace-nowrap">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0 border border-sky-200/70 dark:border-sky-800/60">
-                              <PolicyIcon className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <button
-                                type="button"
-                                onClick={() => setViewingPolicy(p)}
-                                className="font-extrabold text-slate-900 dark:text-white text-xs hover:text-sky-700 dark:hover:text-sky-300 transition-colors cursor-pointer text-left"
-                              >
-                                {p.name}
-                              </button>
-                              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-bold uppercase">
-                                {p.code || 'POLICY'}
-                              </div>
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setViewingPolicy(p)}
+                              className="font-extrabold text-slate-900 dark:text-white text-xs hover:text-sky-700 dark:hover:text-sky-300 transition-colors cursor-pointer text-left"
+                            >
+                              {p.name}
+                            </button>
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-bold uppercase">
+                              {p.code || 'POLICY'}
                             </div>
                           </div>
                         </td>
