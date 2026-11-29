@@ -685,9 +685,6 @@ const UserAccessControl = () => {
           <div className="lg:col-span-5 lg:sticky lg:top-6 bg-white/95 dark:bg-[#1E293B]/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-100/80 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0A8FB5] via-[#087A9B] to-[#07617D] text-white flex items-center justify-center shadow-lg shadow-[#087A9B]/25 ring-4 ring-[#0A8FB5]/15 dark:ring-[#087A9B]/30 shrink-0">
-                  <Users className="w-5 h-5 stroke-[2.2]" />
-                </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                     Employee Roster

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import AppPageHeader from '../../../components/navigation/AppPageHeader';
 import SparkMetricCard from '../../../components/common/SparkMetricCard';
 import ModernSearchBarSection from '../../../components/common/ModernSearchBarSection';
@@ -365,9 +365,6 @@ const PayslipList = () => {
         <div className="bg-white dark:bg-[#1E293B] rounded-3xl shadow-soft border border-slate-100 dark:border-slate-800 overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
-              <FileText className="w-5 h-5" />
-            </div>
             <div>
               <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                 Employee Payslips & Statements
@@ -498,72 +495,112 @@ const PayslipList = () => {
       </div>
       )}
 
-      {/* Modal: Printable Payslip PDF Preview */}
+      {/* Modal: Printable Payslip PDF Preview (New Ticket Card UI Design) */}
       {selectedSlip && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-6 animate-in fade-in duration-200">
-          <div className="bg-white/85 dark:bg-[#1E293B]/85 backdrop-blur-2xl rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-sky-200/60 dark:border-sky-800/60 space-y-4 animate-in zoom-in-95 duration-200 relative">
-            <div className="flex items-start justify-between border-b border-sky-100/80 dark:border-sky-800/60 pb-4">
-              <div>
-                <span className="text-[10px] font-sans tabular-nums font-bold text-slate-400">{selectedSlip.id}</span>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white mt-0.5">
-                  Official Salary Statement
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium whitespace-nowrap">
-                  NexaHR Enterprise Systems Inc.
-                </p>
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-scrollbar animate-in fade-in duration-200">
+          <div className="relative z-10 w-full max-w-3xl lg:max-w-4xl bg-white/95 dark:bg-[#1E293B]/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/80 dark:border-slate-700/80 p-6 sm:p-9 transition-all max-h-[94vh] overflow-y-auto no-scrollbar animate-in zoom-in-95 duration-200">
+            {/* Header: Icon, Titles, Close */}
+            <div className="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-4">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-sky-600 via-sky-500 to-cyan-400 text-white flex items-center justify-center shadow-lg shadow-sky-500/25 ring-4 ring-sky-100 dark:ring-sky-950/50 shrink-0">
+                  <Banknote className="w-6 h-6 stroke-[2.2]" />
+                </div>
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                    Official Salary Statement
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                    NexaHR Enterprise Systems Inc. • <span className="font-sans tabular-nums font-semibold">{selectedSlip.id}</span>
+                  </p>
+                </div>
               </div>
+
               <button
+                type="button"
                 onClick={() => setSelectedSlip(null)}
-                className="p-2 rounded-[12px] hover:bg-white/80 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 cursor-pointer transition-all"
+                className="p-2 rounded-[12px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Employee</span>
-                <span className="font-bold text-slate-900 dark:text-white">{selectedSlip.employee}</span>
-                <span className="text-[10px] text-slate-400 block font-sans tabular-nums">{selectedSlip.code}</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Disbursement Period</span>
-                <span className="font-bold text-slate-900 dark:text-white">{selectedSlip.month}</span>
-                <span className="text-[10px] text-slate-400 block">{selectedSlip.date}</span>
-              </div>
-            </div>
+            <div className="space-y-6">
+              {/* Row 1: Employee & Disbursement Period Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 shadow-inner">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+                    Employee
+                  </span>
+                  <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white block">
+                    {selectedSlip.employee}
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-sans tabular-nums mt-0.5 block">
+                    {selectedSlip.code}
+                  </span>
+                </div>
 
-            <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500 dark:text-slate-400">Gross Base Salary & Allowances:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{selectedSlip.gross.toLocaleString()}.00</span>
+                <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 shadow-inner">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+                    Disbursement Period
+                  </span>
+                  <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white block">
+                    {selectedSlip.month}
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 block">
+                    {selectedSlip.date}
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500 dark:text-slate-400">Federal/State Tax & Benefits Deductions:</span>
-                <span className="font-bold text-rose-500">-{selectedSlip.deductions.toLocaleString()}.00</span>
-              </div>
-              <div className="flex justify-between py-3 text-sm font-black bg-sky-50/80 dark:bg-sky-950/40 p-4 rounded-xl border border-sky-100 dark:border-sky-900/50">
-                <span className="text-sky-900 dark:text-sky-200">Net Take-Home Pay (ACH Direct):</span>
-                <span className="text-emerald-600 dark:text-emerald-400">{selectedSlip.net.toLocaleString()}.00</span>
-              </div>
-            </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-              <button
-                onClick={() => {
-                  window.print();
-                }}
-                className="px-5 py-2.5 rounded-[12px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-2 cursor-pointer transition-colors"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print PDF</span>
-              </button>
-              <button
-                onClick={() => setSelectedSlip(null)}
-                className="px-6 py-2.5 rounded-[12px] bg-sky-500 text-white font-bold text-xs hover:bg-sky-600 cursor-pointer shadow-md shadow-sky-500/25 transition-all"
-              >
-                Close
-              </button>
+              {/* Row 2: Earnings & Deductions Breakdown */}
+              <div className="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 space-y-3 text-xs sm:text-sm">
+                <div className="flex items-center justify-between py-2 border-b border-slate-200/70 dark:border-slate-800">
+                  <span className="text-slate-600 dark:text-slate-400 font-medium">Gross Base Salary & Allowances:</span>
+                  <span className="font-bold font-sans tabular-nums text-slate-900 dark:text-white">
+                    {selectedSlip.gross.toLocaleString()}.00
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <span className="text-slate-600 dark:text-slate-400 font-medium">Federal/State Tax & Benefits Deductions:</span>
+                  <span className="font-bold font-sans tabular-nums text-rose-600 dark:text-rose-400">
+                    -{selectedSlip.deductions.toLocaleString()}.00
+                  </span>
+                </div>
+              </div>
+
+              {/* Row 3: Net Take-Home Pay Highlight Card */}
+              <div className="flex items-center justify-between p-5 rounded-2xl bg-gradient-to-r from-sky-50/90 via-white to-cyan-50/60 dark:from-sky-950/40 dark:via-slate-900/60 dark:to-cyan-950/30 border border-sky-200/80 dark:border-sky-800/60 shadow-xs">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 block">
+                    Net Take-Home Pay (ACH Direct)
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    Verified payroll disbursement
+                  </span>
+                </div>
+                <span className="text-xl sm:text-2xl font-black font-sans tabular-nums text-emerald-600 dark:text-emerald-400">
+                  {selectedSlip.net.toLocaleString()}.00
+                </span>
+              </div>
+
+              {/* Footer Actions */}
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="px-5 py-2.5 rounded-[12px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-2 cursor-pointer transition-colors"
+                >
+                  <Printer className="w-4 h-4" />
+                  <span>Print PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlip(null)}
+                  className="px-6 py-2.5 rounded-[12px] bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-bold text-xs cursor-pointer shadow-lg shadow-sky-500/25 transition-all"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         </div>

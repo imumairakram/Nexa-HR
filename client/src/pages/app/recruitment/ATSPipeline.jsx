@@ -788,9 +788,6 @@ const handleViewResume = async (candidateId) => {
             <div className="hidden md:block bg-white dark:bg-[#1E293B] rounded-[32px] border border-slate-100 dark:border-slate-800 shadow-soft overflow-hidden">
               <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/50 dark:border-sky-800/40 flex items-center justify-center text-sky-600 dark:text-sky-400">
-                    <Users className="w-5 h-5" />
-                  </div>
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                       Candidates Roster
