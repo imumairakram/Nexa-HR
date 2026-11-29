@@ -33,7 +33,7 @@ const LeavePolicy = () => {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [activeSort, setActiveSort] = useState('name');
   const [sortOrder, setSortOrder] = useState('asc');
-  const [viewMode, setViewMode] = useState('grid');
+  const [viewMode, setViewMode] = useState('list');
 
   // View / Read Policy State
   const [viewingPolicy, setViewingPolicy] = useState(null);
