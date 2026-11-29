@@ -212,6 +212,17 @@ app.get('/', (req, res) => {
   });
 });
 
+// Public Privacy Policy Route (for Google OAuth Consent Screen)
+app.get('/privacy', (req, res) => {
+  res.status(200).send(`
+    <h1>NexaHR Privacy Policy</h1>
+    <p>NexaHR reads application emails from the HR inbox to create candidate records.
+    Email data is used only for this purpose, stored in the app's database,
+    and not shared with third parties.</p>
+    <p>Contact: umairdevelop@gmail.com</p>
+  `);
+});
+
 // 404 Route Handler
 app.use((req, res) => {
   res.status(404).json({
