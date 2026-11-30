@@ -17,6 +17,12 @@ let cachedLabelId = null;
 let cachedIgnoredLabelId = null;
 let ignoredCount = 0;
 
+// Polling concurrency guard
+let isPolling = false;
+let isGmailAuthValid = true;
+let gmailAuthError = null;
+
+
 function getIgnoredCount() {
   return ignoredCount;
 }
@@ -505,6 +511,19 @@ function startGmailPolling(onBatchReady) {
   console.log(`[GMAIL ATS] Background polling scheduled with cron "${cronExpr}"`);
 
   const runSyncCycle = async (label = 'scheduled') => {
+    // Guard: Skip if previous poll still running
+    if (isPolling) {
+      console.log(`[GMAIL ATS] (${label}) Skipping poll - previous cycle still running.`);
+      return;
+    }
+
+    // Guard: Skip if Gmail auth is invalid
+    if (!isGmailAuthValid) {
+      console.warn(`[GMAIL ATS] Polling paused due to authentication error. See logs above for instructions.`);
+      return;
+    }
+
+    isPolling = true;
     try {
       console.log(`[${new Date().toISOString()}] [GMAIL ATS] (${label}) Checking HR inbox for new application emails...`);
       const emails = await fetchApplicationEmails({ maxResults: 10 });
@@ -515,7 +534,31 @@ function startGmailPolling(onBatchReady) {
         console.log('[GMAIL ATS] No new candidate application emails found.');
       }
     } catch (cronErr) {
+      // Check for invalid_grant error
+      if (cronErr.message && (cronErr.message.includes('invalid_grant') || cronErr.message.includes('invalid_client'))) {
+        isGmailAuthValid = false;
+        gmailAuthError = cronErr.message;
+        console.error(`
+╔══════════════════════════════════════════════════════════════╗
+║  [GMAIL ATS] AUTHENTICATION FAILURE - POLLING PAUSED         ║
+╠══════════════════════════════════════════════════════════════╣
+║  Error: Gmail refresh token is invalid or expired            ║
+║                                                                ║
+║  Action Required:                                             ║
+║  1. Run: node scripts/gmail-auth.js                          ║
+║  2. Copy the new GMAIL_REFRESH_TOKEN                         ║
+║  3. Update it on Render (Environment Variables)              ║
+║  4. Restart the service                                       ║
+║                                                                ║
+║  Polling will remain paused until service restart.            ║
+╚══════════════════════════════════════════════════════════════╝
+        `);
+        return;
+      }
+
       console.error(`[GMAIL ATS] Error during ${label} polling cycle:`, cronErr.message);
+    } finally {
+      isPolling = false;
     }
   };
 

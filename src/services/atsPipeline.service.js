@@ -31,6 +31,33 @@ const syncTelemetry = {
   lastErrors: [],
 };
 
+// In-memory retry tracking: Map<messageId, attemptCount>
+const emailRetryAttempts = new Map();
+
+/**
+ * Get retry attempt count for an email message
+ */
+function getRetryAttempt(messageId) {
+  return emailRetryAttempts.get(messageId) || 0;
+}
+
+/**
+ * Increment and return retry attempt count
+ */
+function incrementRetryAttempt(messageId) {
+  const current = getRetryAttempt(messageId);
+  const next = current + 1;
+  emailRetryAttempts.set(messageId, next);
+  return next;
+}
+
+/**
+ * Clear retry tracking for a message (after successful processing)
+ */
+function clearRetryAttempt(messageId) {
+  emailRetryAttempts.delete(messageId);
+}
+
 /**
  * Generate unique applicationId (e.g. "APP-8291")
  */
@@ -212,35 +239,56 @@ async function processEmailApplication(email) {
     console.error(`[ATS PIPELINE] AI scoring failed for ${senderEmail}:`, aiErr.message);
     recordTelemetryError(`AI scoring failed for ${senderEmail}: ${aiErr.message}`);
 
+    // Retry limit logic
+    const retryLimit = parseInt(process.env.ATS_EMAIL_RETRY_LIMIT || '3', 10);
+    const attemptNumber = incrementRetryAttempt(messageId);
+
+    console.warn(`[ATS PIPELINE] AI failure attempt ${attemptNumber}/${retryLimit} for email ${messageId}`);
+
+    if (attemptNumber < retryLimit) {
+      // Still under retry limit - leave email unprocessed for automatic retry
+      console.log(`[ATS PIPELINE] Email ${messageId} NOT marked processed - will retry on next poll.`);
+      syncTelemetry.errorCount++;
+      return { success: false, status: 'ERROR', retry: true, attempt: attemptNumber, error: aiErr.message };
+    }
+
+    // Retry limit exceeded - create application with ERROR status and mark processed
+    console.error(`[ATS PIPELINE] Email ${messageId} exceeded retry limit (${retryLimit} attempts). Creating ERROR application for manual review.`);
+    
     const appId = await generateApplicationId();
+    const extractedPhone = extractPhoneFromText(`${bodyText}\n${parsed.text}`);
+    const extractedLoc = extractLocationFromText(parsed.text) || matchedJob.location;
+
     const application = await prisma.jobApplication.create({
       data: {
         applicationId: appId,
         jobOpeningId: matchedJob.id,
         name: senderName || 'Unknown Applicant',
         email: senderEmail,
+        phone: extractedPhone,
         role: matchedJob.title,
         department: matchedJob.department,
-        location: matchedJob.location,
+        location: extractedLoc,
         stage: 'APPLIED',
         status: 'ACTIVE',
         source: 'GMAIL',
         gmailMessageId: messageId,
         resumeSummary: parsed.text.slice(0, 300),
-        notes: `AI Scoring Error: ${aiErr.message}. Routed for manual evaluation.`,
+        notes: `AI Scoring Error (after ${retryLimit} attempts): ${aiErr.message}. Routed for manual evaluation.`,
         aiStatus: 'ERROR',
         aiScreenedAt: new Date(),
         resumeUrl: parsed.resumeUrl,
       },
     });
 
+    clearRetryAttempt(messageId);
     syncTelemetry.errorCount++;
     syncTelemetry.processedCount++;
     await markEmailAsProcessed(messageId);
     cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
     cacheService.invalidateByRoute('/recruitment');
 
-    return { success: false, status: 'ERROR', application, error: aiErr.message };
+    return { success: false, status: 'ERROR', retry: false, application, error: aiErr.message };
   }
 
   // 8. Server-side Decision Computation
@@ -350,7 +398,8 @@ async function processEmailApplication(email) {
   cacheService.invalidateTags(['recruitment', 'recruitment-apps', 'recruitment-screened-out', 'recruitment-stats', 'dashboard']);
   cacheService.invalidateByRoute('/recruitment');
 
-  // 12. Mark email as processed in Gmail
+  // 12. Clear retry tracking and mark email as processed in Gmail
+  clearRetryAttempt(messageId);
   await markEmailAsProcessed(messageId);
 
   return {
