@@ -1042,9 +1042,8 @@ const handleViewResume = async (candidateId) => {
 
                   {/* Resume Dossier Summary */}
                   <div className="space-y-2">
-                    <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <FileText className="w-4 h-4 text-slate-700 dark:text-slate-300" />
-                      <span>Resume & Technical Dossier Summary</span>
+                    <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                      Resume & Technical Dossier Summary
                     </h4>
                     <p className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                       {selectedCandidate.resumeSummary}
@@ -1055,12 +1054,9 @@ const handleViewResume = async (candidateId) => {
                   {(selectedCandidate.source === 'GMAIL' || selectedCandidate.aiScore || selectedCandidate.aiSummary) && (
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-slate-700 dark:text-slate-300" />
-                          <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                            AI-Powered ATS Screening Analysis
-                          </h4>
-                        </div>
+                        <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                          AI-Powered ATS Screening Analysis
+                        </h4>
                         {typeof selectedCandidate.aiScore === 'number' && (
                           <span
                             className="px-2.5 py-1 rounded-[8px] text-xs font-bold tabular-nums flex items-center gap-1 bg-slate-900 text-white dark:bg-white dark:text-slate-900 border border-slate-900 dark:border-white"
