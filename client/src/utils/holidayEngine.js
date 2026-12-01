@@ -1,3 +1,5 @@
+import Holidays from 'date-holidays';
+
 export const MONTH_NAMES = [
   'January',
   'February',
@@ -14,7 +16,6 @@ export const MONTH_NAMES = [
 ];
 
 const CUSTOM_HOLIDAYS_KEY = 'nexahr_custom_holidays';
-const NATIONAL_CACHE_PREFIX = 'nexahr_national_holidays_';
 
 function getConfiguredCountry() {
   try {
@@ -27,60 +28,44 @@ function getConfiguredCountry() {
   return 'PK';
 }
 
-/**
- * Fetches official national public holidays for a given year and ISO country code
- * from the Nager.Date Public Holidays API and caches them in localStorage.
- */
 export async function fetchNationalHolidays(year, countryCode) {
-  const code = (countryCode || getConfiguredCountry()).toUpperCase();
-  const cacheKey = `${NATIONAL_CACHE_PREFIX}${code}_${year}`;
-
-  try {
-    const cached = localStorage.getItem(cacheKey);
-    if (cached) {
-      return JSON.parse(cached);
-    }
-  } catch {}
-
-  try {
-    const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/${code}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!Array.isArray(data)) return [];
-
-    const mapped = data.map((item, idx) => ({
-      id: `nat-${code}-${year}-${idx}`,
-      name: item.name || item.localName,
-      localName: item.localName,
-      date: item.date,
-      type: 'Gazetted National',
-      category: 'NATIONAL',
-      description: item.localName && item.localName !== item.name
-        ? `${item.localName} (${code} National Holiday)`
-        : `Official National Holiday (${code})`,
-      isNational: true,
-      countryCode: code,
-    }));
-
-    try {
-      localStorage.setItem(cacheKey, JSON.stringify(mapped));
-      window.dispatchEvent(new CustomEvent('nexahr_holidays_updated'));
-    } catch {}
-
-    return mapped;
-  } catch (err) {
-    console.warn(`Failed to fetch national holidays for ${code} (${year}):`, err.message);
-    return [];
-  }
+  return getNationalHolidaysForCountry(year, countryCode);
 }
 
-function getCachedNationalHolidays(year, countryCode) {
+function getNationalHolidaysForCountry(year, countryCode) {
   const code = (countryCode || getConfiguredCountry()).toUpperCase();
   try {
-    const raw = localStorage.getItem(`${NATIONAL_CACHE_PREFIX}${code}_${year}`);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return [];
+    const hd = new Holidays(code);
+    const list = hd.getHolidays(Number(year)) || [];
+    return list.map((item, idx) => {
+      const dateStr = (item.date || '').split(' ')[0];
+      const rawType = (item.type || 'public').toLowerCase();
+      let type = 'Gazetted National';
+      let category = 'NATIONAL';
+
+      if (rawType === 'bank') {
+        type = 'Bank Holiday';
+        category = 'OPTIONAL';
+      } else if (rawType === 'optional' || rawType === 'observance') {
+        type = 'Optional Holiday';
+        category = 'OPTIONAL';
+      }
+
+      return {
+        id: `nat-${code}-${year}-${idx}`,
+        name: item.name,
+        date: dateStr,
+        type,
+        category,
+        description: `Official ${type} (${code})`,
+        isNational: true,
+        countryCode: code,
+      };
+    });
+  } catch (err) {
+    console.warn(`Failed to load holidays for ${code} (${year}):`, err.message);
+    return [];
+  }
 }
 
 export function getCustomHolidays() {
@@ -136,7 +121,7 @@ export function getLiveHijriDate(dateInput = new Date()) {
 }
 
 function formatDisplayDate(dateStr, dateFormat = 'DD/MM/YYYY') {
-  const [y, m, d] = dateStr.split('-').map(Number);
+  const [y, m, d] = (dateStr || '').split('-').map(Number);
   if (!y || !m || !d) return dateStr;
   const dd = String(d).padStart(2, '0');
   const mm = String(m).padStart(2, '0');
@@ -150,7 +135,7 @@ function formatDisplayDate(dateStr, dateFormat = 'DD/MM/YYYY') {
 
 export function getYearHolidays(year, timezone = 'Asia/Karachi', dateFormat = 'DD/MM/YYYY', countryCode) {
   const code = (countryCode || getConfiguredCountry()).toUpperCase();
-  const national = getCachedNationalHolidays(year, code);
+  const national = getNationalHolidaysForCountry(year, code);
   const custom = getCustomHolidays().filter((h) => {
     const hYear = parseInt((h.date || '').split('-')[0], 10);
     return hYear === Number(year);
@@ -160,6 +145,7 @@ export function getYearHolidays(year, timezone = 'Asia/Karachi', dateFormat = 'D
   const todayStr = new Date().toISOString().split('T')[0];
 
   return combined
+    .filter((h) => Boolean(h.date))
     .map((h) => {
       const dateObj = new Date(`${h.date}T00:00:00`);
       const dayOfWeek = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
