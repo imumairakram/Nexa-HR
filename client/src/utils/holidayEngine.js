@@ -150,6 +150,9 @@ export function getYearHolidays(year, timezone = 'Asia/Karachi', dateFormat = 'D
       const dateObj = new Date(`${h.date}T00:00:00`);
       const dayOfWeek = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
       const monthIndex = dateObj.getMonth();
+      const monthName = MONTH_NAMES[monthIndex] || '';
+      const monthShort = monthName.slice(0, 3);
+      const dayNum = String(dateObj.getDate()).padStart(2, '0');
       const status =
         h.date === todayStr ? 'ACTIVE_TODAY' : h.date > todayStr ? 'UPCOMING' : 'PASSED';
 
@@ -158,9 +161,12 @@ export function getYearHolidays(year, timezone = 'Asia/Karachi', dateFormat = 'D
         title: h.name || h.title,
         name: h.name || h.title,
         formattedDate: formatDisplayDate(h.date, dateFormat),
+        day: dayOfWeek,
         dayOfWeek,
+        dayNum,
         monthIndex,
-        monthName: MONTH_NAMES[monthIndex] || '',
+        monthName,
+        monthShort,
         status,
         category: h.category || (h.type?.includes('Religious') ? 'RELIGIOUS' : h.type?.includes('Optional') ? 'OPTIONAL' : 'NATIONAL'),
       };
