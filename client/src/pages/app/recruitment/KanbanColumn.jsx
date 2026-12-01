@@ -39,7 +39,6 @@ const KanbanColumn = ({
       {/* Sticky Column Header */}
       <div className="sticky top-0 z-10 bg-[#F8FAFB]/95 dark:bg-[#112229]/95 backdrop-blur-xs py-2.5 px-3.5 border-b border-[#DCE6EA]/70 dark:border-[#223840]/70 flex items-center justify-between rounded-t-[16px]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className={`w-2.5 h-2.5 rounded-full ${stage.dot} shrink-0`} />
           <h4 className="text-xs font-bold text-[#0E2A33] dark:text-[#E6F2F5] truncate">
             {stageName}
           </h4>
