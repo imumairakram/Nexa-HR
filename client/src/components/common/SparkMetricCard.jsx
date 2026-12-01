@@ -172,7 +172,7 @@ const SparkMetricCard = ({
     },
   };
 
-  const scheme = colorSchemes[chartColor] || colorSchemes.purple;
+  const scheme = colorSchemes.sky;
 
   // Dynamically compute sparkline data points according to numeric value and trend movement
   const normalizedPoints = useMemo(() => {
