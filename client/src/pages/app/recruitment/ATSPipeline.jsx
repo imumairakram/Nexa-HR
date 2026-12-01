@@ -921,7 +921,7 @@ const handleViewResume = async (candidateId) => {
                 {/* Header */}
                 <div className="p-6 sm:p-8 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-black text-lg">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-black text-lg">
                       {selectedCandidate.name.charAt(0)}
                     </div>
                     <div>
@@ -948,7 +948,7 @@ const handleViewResume = async (candidateId) => {
                       <select
                         value={selectedCandidate.stage}
                         onChange={(e) => moveCandidateStage(selectedCandidate.id, e.target.value)}
-                        className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 focus:outline-none"
+                        className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none"
                       >
                         {STAGES.map((s) => (
                           <option key={s.key} value={s.key}>
@@ -963,14 +963,14 @@ const handleViewResume = async (candidateId) => {
                         onClick={() => {
                           handleOpenSchedule(selectedCandidate);
                         }}
-                        className="flex-1 py-2 rounded-[12px] bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm shadow-sky-500/20"
+                        className="flex-1 py-2 rounded-[12px] bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm"
                       >
                         <Calendar className="w-3.5 h-3.5" />
                         <span>Schedule Interview</span>
                       </button>
                       <button
                         onClick={() => moveCandidateStage(selectedCandidate.id, 'HIRED')}
-                        className="px-4 py-2 rounded-[12px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                        className="px-4 py-2 rounded-[12px] bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
                         <span>Hire</span>
@@ -1016,8 +1016,8 @@ const handleViewResume = async (candidateId) => {
 
                   {/* Scheduled Interview Dossier if any */}
                   {selectedCandidate.interview && (
-                    <div className="p-4 rounded-2xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40 space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-bold text-purple-700 dark:text-purple-300">
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
                         <Video className="w-4 h-4" />
                         <span>Active Interview Scheduled</span>
                       </div>
@@ -1032,7 +1032,7 @@ const handleViewResume = async (candidateId) => {
                         href={selectedCandidate.interview.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline pt-1"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white hover:underline pt-1"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Open Video Conference Link</span>
@@ -1043,7 +1043,7 @@ const handleViewResume = async (candidateId) => {
                   {/* Resume Dossier Summary */}
                   <div className="space-y-2">
                     <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <FileText className="w-4 h-4 text-indigo-500" />
+                      <FileText className="w-4 h-4 text-slate-700 dark:text-slate-300" />
                       <span>Resume & Technical Dossier Summary</span>
                     </h4>
                     <p className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
@@ -1053,23 +1053,17 @@ const handleViewResume = async (candidateId) => {
 
                   {/* AI ATS Screening Analysis if available */}
                   {(selectedCandidate.source === 'GMAIL' || selectedCandidate.aiScore || selectedCandidate.aiSummary) && (
-                    <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-sky-200/80 dark:border-indigo-800/80 space-y-3">
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <Sparkles className="w-4 h-4 text-slate-700 dark:text-slate-300" />
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                             AI-Powered ATS Screening Analysis
                           </h4>
                         </div>
                         {typeof selectedCandidate.aiScore === 'number' && (
                           <span
-                            className={`px-2.5 py-1 rounded-[8px] text-xs font-bold tabular-nums flex items-center gap-1 ${
-                              selectedCandidate.aiScore >= 85
-    ? 'bg-amber-500 text-[#1C2321] dark:bg-amber-400 dark:text-[#0F1715] border border-amber-600/40'
-    : selectedCandidate.aiScore >= 70
-    ? 'bg-teal-700 text-white dark:bg-teal-600 dark:text-white border border-teal-800'
-    : 'bg-[#ECEAE4] text-[#1C2321] dark:bg-[#273834] dark:text-[#F1F5F4] border border-[#E2E0D8] dark:border-[#384E48]'
-                            }`}
+                            className="px-2.5 py-1 rounded-[8px] text-xs font-bold tabular-nums flex items-center gap-1 bg-slate-900 text-white dark:bg-white dark:text-slate-900 border border-slate-900 dark:border-white"
                           >
                             Score: {selectedCandidate.aiScore}/100
                           </span>
@@ -1077,7 +1071,7 @@ const handleViewResume = async (candidateId) => {
                       </div>
 
                       {selectedCandidate.aiSummary && (
-                        <div className="bg-white/80 dark:bg-slate-900/60 p-3 rounded-xl border border-indigo-100 dark:border-indigo-900/50">
+                        <div className="bg-white dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
                           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
                             AI Recruiter Summary
                           </p>
@@ -1090,12 +1084,12 @@ const handleViewResume = async (candidateId) => {
                       {/* Strengths */}
                       {Array.isArray(selectedCandidate.aiStrengths) && selectedCandidate.aiStrengths.length > 0 && (
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                             Key Strengths:
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {selectedCandidate.aiStrengths.map((s, idx) => (
-                              <span key={idx} className="px-2 py-0.5 rounded-[12px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold border border-emerald-200/60 dark:border-emerald-800/60">
+                              <span key={idx} className="px-2 py-0.5 rounded-[12px] bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-[10px] font-semibold border border-slate-200 dark:border-slate-700">
                                 {s}
                               </span>
                             ))}
@@ -1106,12 +1100,12 @@ const handleViewResume = async (candidateId) => {
                       {/* Gaps */}
                       {Array.isArray(selectedCandidate.aiGaps) && selectedCandidate.aiGaps.length > 0 && (
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                             Areas to Probe / Gaps:
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {selectedCandidate.aiGaps.map((g, idx) => (
-                              <span key={idx} className="px-2 py-0.5 rounded-[12px] bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-semibold border border-amber-200/60 dark:border-amber-800/60">
+                              <span key={idx} className="px-2 py-0.5 rounded-[12px] bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-[10px] font-semibold border border-slate-200 dark:border-slate-700">
                                 ! {g}
                               </span>
                             ))}
@@ -1120,12 +1114,12 @@ const handleViewResume = async (candidateId) => {
                       )}
 
                       {/* CV Link & Rescan Action */}
-                      <div className="flex items-center justify-between pt-2 border-t border-indigo-100 dark:border-indigo-900/60 text-xs font-bold">
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700 text-xs font-bold">
                         {selectedCandidate.resumeUrl ? (
                           <button
                             type="button"
                             onClick={() => handleViewResume(selectedCandidate.id)}
-                            className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 text-xs font-bold"
+                            className="text-slate-900 dark:text-white hover:underline flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 text-xs font-bold"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>Download / View Original CV</span>
@@ -1135,7 +1129,7 @@ const handleViewResume = async (candidateId) => {
                         )}
                         <button
                           onClick={() => handleRescanCandidate(selectedCandidate.id)}
-                          className="px-2.5 py-1 rounded-[12px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-indigo-600 flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1 rounded-[12px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition-colors"
                         >
                           <RefreshCw className="w-3 h-3" />
                           <span>Re-scan AI</span>
@@ -1149,7 +1143,7 @@ const handleViewResume = async (candidateId) => {
                 <div className="p-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
                   <button
                     onClick={() => handleDeleteCandidate(selectedCandidate.id)}
-                    className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1.5 cursor-pointer"
+                    className="text-xs font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white flex items-center gap-1.5 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Archive Dossier</span>
