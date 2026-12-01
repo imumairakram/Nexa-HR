@@ -1080,7 +1080,7 @@ const handleViewResume = async (candidateId) => {
                       {/* Strengths */}
                       {Array.isArray(selectedCandidate.aiStrengths) && selectedCandidate.aiStrengths.length > 0 && (
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                             Key Strengths:
                           </p>
                           <div className="flex flex-wrap gap-1.5">
@@ -1096,7 +1096,7 @@ const handleViewResume = async (candidateId) => {
                       {/* Gaps */}
                       {Array.isArray(selectedCandidate.aiGaps) && selectedCandidate.aiGaps.length > 0 && (
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider">
                             Areas to Probe / Gaps:
                           </p>
                           <div className="flex flex-wrap gap-1.5">
@@ -1139,7 +1139,7 @@ const handleViewResume = async (candidateId) => {
                 <div className="p-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
                   <button
                     onClick={() => handleDeleteCandidate(selectedCandidate.id)}
-                    className="text-xs font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white flex items-center gap-1.5 cursor-pointer"
+                    className="text-xs font-bold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 flex items-center gap-1.5 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Archive Dossier</span>
