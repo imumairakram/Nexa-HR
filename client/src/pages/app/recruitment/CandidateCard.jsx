@@ -90,16 +90,7 @@ const CandidateCard = React.memo(({
       draggable
       onDragStart={(e) => onDragStart(e, c.id)}
       onClick={() => onClick(c)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClick(c);
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-label={`Candidate ${c.name}, applied for ${c.role}`}
-      className={`group relative bg-white dark:bg-[#16272E] rounded-[14px] p-3.5 border border-[#DCE6EA] dark:border-[#223840] shadow-xs hover:shadow-md hover:border-[#0A8FB5]/40 dark:hover:border-[#3CC1E6]/40 transition-all cursor-grab active:cursor-grabbing select-none focus-visible:ring-2 focus-visible:ring-[#0A8FB5] focus-visible:outline-none ${
+      className={`group relative bg-white dark:bg-[#16272E] rounded-[14px] p-3.5 border border-[#DCE6EA] dark:border-[#223840] shadow-xs hover:shadow-md hover:border-[#0A8FB5]/40 dark:hover:border-[#3CC1E6]/40 transition-all cursor-grab active:cursor-grabbing select-none ${
         isBeingDragged ? 'opacity-40 scale-95 border-[#0A8FB5] dark:border-[#3CC1E6] ring-2 ring-[#0A8FB5]/30' : ''
       }`}
     >
@@ -113,10 +104,20 @@ const CandidateCard = React.memo(({
 
           {/* Name & Role */}
           <div className="min-w-0 flex-1">
-            <h5 className="text-xs sm:text-[13px] font-bold text-[#0E2A33] dark:text-[#E6F2F5] group-hover:text-[#0A8FB5] dark:group-hover:text-[#3CC1E6] transition-colors leading-tight truncate">
-              {c.name}
+            <h5 className="text-xs sm:text-[13px] font-bold text-[#0E2A33] dark:text-[#E6F2F5] group-hover:text-[#0A8FB5] dark:group-hover:text-[#3CC1E6] transition-colors leading-tight">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onClick(c);
+                }}
+                className="text-left line-clamp-2 focus-visible:outline-none focus-visible:underline cursor-pointer"
+                aria-label={`Candidate ${c.name}, applied for ${c.role}`}
+              >
+                {c.name}
+              </button>
             </h5>
-            <p className="text-[11px] text-[#5B727B] dark:text-[#8FA8B1] truncate mt-0.5">
+            <p className="text-[11px] text-[#5B727B] dark:text-[#8FA8B1] line-clamp-2 mt-0.5 leading-snug">
               {c.role}
             </p>
           </div>
@@ -127,7 +128,7 @@ const CandidateCard = React.memo(({
           <span
             className={`text-xs font-bold tabular-nums shrink-0 ${
               aiScore >= 85
-                ? 'text-emerald-600 dark:text-emerald-400'
+                ? 'text-[#047857] dark:text-emerald-400'
                 : aiScore >= 70
                 ? 'text-[#0A8FB5] dark:text-[#3CC1E6]'
                 : 'text-amber-600 dark:text-amber-400'
@@ -245,7 +246,7 @@ const CandidateCard = React.memo(({
 
           {/* Relative Date */}
           {relativeDate && (
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium whitespace-nowrap">
+            <span className="text-[10px] text-[#64748b] dark:text-slate-400 font-medium whitespace-nowrap">
               {relativeDate}
             </span>
           )}

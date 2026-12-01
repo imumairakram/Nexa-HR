@@ -443,7 +443,7 @@ const AppPageHeader = ({
     if (lower.includes('payslip')) return 'Payslips';
     if (lower.includes('payroll')) return 'Payroll';
     if (lower.includes('announcement') || lower.includes('notice')) return 'Announcements';
-    if (lower.includes('pipeline') || lower.includes('ats')) return 'ATS Pipeline';
+    if (lower.includes('pipeline') || lower.includes('ats')) return 'Candidate Pipeline';
     if (lower.includes('recruitment settings')) return 'Recruitment Settings';
     if (lower.includes('workspace')) return 'Jobs Workspace';
     if (lower.includes('recruitment') || lower.includes('job')) return 'Recruitment';

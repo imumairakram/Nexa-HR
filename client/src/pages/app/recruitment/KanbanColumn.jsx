@@ -59,6 +59,15 @@ const KanbanColumn = ({
           </div>
         )}
 
+        {/* Empty Stage State */}
+        {candidates.length === 0 && !isOver && (
+          <div className="py-8 px-4 text-center border border-dashed border-[#DCE6EA] dark:border-[#223840] rounded-xl flex items-center justify-center">
+            <span className="text-xs font-medium text-[#64748b] dark:text-slate-400">
+              No candidates in this stage
+            </span>
+          </div>
+        )}
+
         {/* Candidate Cards */}
         {candidates.map((c) => (
           <CandidateCard

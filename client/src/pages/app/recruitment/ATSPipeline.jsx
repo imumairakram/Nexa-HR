@@ -6,7 +6,6 @@ import { TableSkeleton } from '../../../components/common/Skeleton';
 import { api } from '../../../services/api';
 import { isDemoSessionActive, showDemoToast } from '../../../demo/demoSession';
 import PipelineToolbar from './PipelineToolbar';
-import PipelineSummary from './PipelineSummary';
 import KanbanColumn from './KanbanColumn';
 import CandidateCard from './CandidateCard';
 import PipelineEmptyState from './PipelineEmptyState';
@@ -531,7 +530,7 @@ const handleViewResume = async (candidateId) => {
   return (
     <div className="space-y-6 font-sans text-slate-800 dark:text-slate-100 w-full">
       <AppPageHeader
-        title="ATS Candidate Pipeline"
+        title="Candidate Pipeline"
         subtitle="Visual drag-and-drop talent board, stages advancement, automated interview schedules, and candidate dossiers."
       />
 
@@ -592,7 +591,6 @@ const handleViewResume = async (candidateId) => {
               ) : (
                 <>
                   {/* STEP 6: Optional pipeline summary strip */}
-                  <PipelineSummary stages={STAGES} candidates={candidates} />
 
                   {/* Filtered empty notice if search yields no results */}
                   {filteredCandidates.length === 0 ? (
@@ -1183,7 +1181,7 @@ const handleViewResume = async (candidateId) => {
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                    AI Screened-Out Applications
+                    AI Screened Applications
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                     {screenedOutCandidates.length} candidate(s) below threshold, unmatched, or flagged for manual review

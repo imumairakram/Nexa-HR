@@ -99,10 +99,10 @@ const PipelineToolbar = ({
               : 'border-[#DCE6EA] dark:border-[#223840] bg-white dark:bg-[#112229] text-[#5B727B] dark:text-[#8FA8B1] hover:text-[#0E2A33] dark:hover:text-[#E6F2F5] hover:bg-[#F5F8F9] dark:hover:bg-[#0D1B21]'
           }`}
           title="View low-score, unmatched, or error candidates stored for audit"
-          aria-label={`View AI Screened-Out candidates (${screenedOutCount})`}
+          aria-label={`View AI Screened candidates (${screenedOutCount})`}
         >
           <ShieldCheck className={`w-3.5 h-3.5 ${screenedOutCount > 0 ? 'text-amber-500' : 'text-[#5B727B] dark:text-[#8FA8B1]'}`} />
-          <span>AI Screened-Out</span>
+          <span>AI Screened</span>
           <span
             className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
               screenedOutCount > 0
