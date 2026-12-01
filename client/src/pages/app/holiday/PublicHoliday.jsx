@@ -47,6 +47,7 @@ import {
   deleteCustomHoliday,
   getCustomHolidays,
   getLiveHijriDate,
+  fetchNationalHolidays,
 } from '../../../utils/holidayEngine';
 
 const MONTH_NAMES = [
@@ -103,10 +104,14 @@ const CATEGORY_OPTIONS = [
 ];
 
 const PublicHoliday = () => {
-  const { timezone, dateFormat } = useRegionalSettings();
+  const { timezone, dateFormat, companySettings } = useRegionalSettings();
 
   const currentYearNow = new Date().getFullYear();
   const [selectedYear, setSelectedYear] = useState(currentYearNow);
+
+  useEffect(() => {
+    fetchNationalHolidays(selectedYear, companySettings?.country);
+  }, [selectedYear, companySettings?.country]);
   const [viewMode, setViewMode] = useState('list'); // 'list' | 'calendar'
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSort, setActiveSort] = useState('date');
@@ -191,8 +196,8 @@ const PublicHoliday = () => {
   }, []);
 
   const allHolidays = useMemo(() => {
-    return getYearHolidays(selectedYear, timezone, dateFormat);
-  }, [selectedYear, timezone, dateFormat, holidaysRefreshKey]);
+    return getYearHolidays(selectedYear, timezone, dateFormat, companySettings?.country);
+  }, [selectedYear, timezone, dateFormat, companySettings?.country, holidaysRefreshKey]);
 
   // Live Today's Hijri Date & Moon Phase (dynamically calculated)
   const liveHijri = useMemo(() => {

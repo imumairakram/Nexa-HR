@@ -24,15 +24,20 @@ import {
   getYearHolidays,
   getAvailableYears,
   MONTH_NAMES,
+  fetchNationalHolidays,
 } from '../../utils/holidayEngine';
 
 const EmployeeHolidays = () => {
-  const { timezone, dateFormat } = useRegionalSettings();
+  const { timezone, dateFormat, companySettings } = useRegionalSettings();
   const currentYearNow = new Date().getFullYear();
   const [selectedYear, setSelectedYear] = useState(currentYearNow);
   const [filter, setFilter] = useState('ALL');
   const [viewMode, setViewMode] = useState('list'); // 'list' or 'calendar'
   const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    fetchNationalHolidays(selectedYear, companySettings?.country);
+  }, [selectedYear, companySettings?.country]);
 
   useEffect(() => {
     const handleUpdate = () => setRefreshKey((k) => k + 1);
@@ -50,8 +55,8 @@ const EmployeeHolidays = () => {
 
   // Compute live holidays for the selected year and timezone
   const allYearHolidays = useMemo(() => {
-    return getYearHolidays(selectedYear, timezone, dateFormat);
-  }, [selectedYear, timezone, dateFormat, refreshKey]);
+    return getYearHolidays(selectedYear, timezone, dateFormat, companySettings?.country);
+  }, [selectedYear, timezone, dateFormat, companySettings?.country, refreshKey]);
 
   // Filtered list based on active category
   const filteredHolidays = useMemo(() => {

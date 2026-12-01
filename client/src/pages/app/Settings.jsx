@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import AppPageHeader from '../../components/navigation/AppPageHeader';
 import {
   Bell,
@@ -15,6 +15,7 @@ import {
   Building,
   RefreshCw,
   Lock,
+  MapPin,
 } from 'lucide-react';
 import { SettingsSkeleton } from '../../components/common/Skeleton';
 import { useTheme } from '../../context/ThemeContext';
@@ -23,6 +24,7 @@ import {
   TIMEZONE_OPTIONS,
   CURRENCY_OPTIONS,
   DATE_FORMAT_OPTIONS,
+  COUNTRY_OPTIONS,
 } from '../../context/RegionalSettingsContext';
 
 const Settings = () => {
@@ -89,6 +91,7 @@ const Settings = () => {
   const [formState, setFormState] = useState({
     companyName: savedCompanySettings?.companyName || 'NexaHR Enterprise Systems Inc. (Pakistan Operations)',
     domain: savedCompanySettings?.domain || 'nexahr.pk',
+    country: savedCompanySettings?.country || 'PK',
     fiscalYearStart: savedCompanySettings?.fiscalYearStart || 'July',
     workWeek: savedCompanySettings?.workWeek || 'Monday - Friday (Sat/Sun Off)',
     autoClockoutHours: savedCompanySettings?.autoClockoutHours || '12',
@@ -128,10 +131,12 @@ const Settings = () => {
         updateCompanySettings({
           companyName: formState.companyName,
           domain: formState.domain,
+          country: formState.country,
           fiscalYearStart: formState.fiscalYearStart,
           workWeek: formState.workWeek,
           autoClockoutHours: formState.autoClockoutHours,
         });
+        window.dispatchEvent(new CustomEvent('nexahr_holidays_updated'));
       }
       try {
         localStorage.setItem('nexahr_admin_notification_settings', JSON.stringify(notifications));
@@ -467,6 +472,47 @@ const Settings = () => {
           </div>
 
           {/* ========================================================================= */}
+          {/* 3.5 LOCATION SETUP (NATIONAL HOLIDAYS COUNTRY) */}
+          <div className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#0A8FB5]/10 dark:bg-[#0A8FB5]/20 flex items-center justify-center text-[#0A8FB5]">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Location Setup</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Set your company country to automatically load official national holidays.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="p-6">
+              <div className="max-w-md space-y-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Company Country / Region
+                </label>
+                <select
+                  value={formState.country}
+                  disabled={!isAdmin}
+                  onChange={(e) => setFormState((prev) => ({ ...prev, country: e.target.value }))}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0A8FB5]/30 disabled:opacity-60"
+                >
+                  {COUNTRY_OPTIONS.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                {!isAdmin && (
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                    Only Admins can change the company location.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
           {/* 4. SYSTEM ADMIN ONLY CONTROLS: ORGANIZATION PROFILE */}
           {/* ========================================================================= */}
           {isAdmin && (

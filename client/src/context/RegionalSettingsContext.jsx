@@ -36,6 +36,21 @@ export const DATE_FORMAT_OPTIONS = [
   { id: 'MM/DD/YYYY', label: 'MM/DD/YYYY (e.g. 08/14/2026 - US Format)' },
 ];
 
+export const COUNTRY_OPTIONS = [
+  { code: 'PK', label: 'Pakistan (PK)' },
+  { code: 'US', label: 'United States (US)' },
+  { code: 'GB', label: 'United Kingdom (GB)' },
+  { code: 'AE', label: 'United Arab Emirates (AE)' },
+  { code: 'SA', label: 'Saudi Arabia (SA)' },
+  { code: 'IN', label: 'India (IN)' },
+  { code: 'CA', label: 'Canada (CA)' },
+  { code: 'AU', label: 'Australia (AU)' },
+  { code: 'DE', label: 'Germany (DE)' },
+  { code: 'FR', label: 'France (FR)' },
+  { code: 'SG', label: 'Singapore (SG)' },
+  { code: 'JP', label: 'Japan (JP)' },
+];
+
 const DEFAULT_PAKISTAN_SETTINGS = {
   timezone: 'Asia/Karachi',
   timeFormat: '12h', // '12h' | '24h'
@@ -46,6 +61,7 @@ const DEFAULT_PAKISTAN_SETTINGS = {
 const DEFAULT_COMPANY_SETTINGS = {
   companyName: 'NexaHR Enterprise Systems Inc. (Pakistan Operations)',
   domain: 'nexahr.pk',
+  country: 'PK',
   fiscalYearStart: 'July',
   workWeek: 'Monday - Friday (Sat/Sun Off)',
   autoClockoutHours: '12',
