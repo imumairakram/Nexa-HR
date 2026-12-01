@@ -265,12 +265,12 @@ flowchart TD
     
     G --> I{ATS Score >= 70?}
     I -->|Yes - CONFIRMED| J[Auto-Enroll into APPLIED Kanban Stage]
-    I -->|No - SCREENED_OUT| K[Store in AI Screened-Out Audit Drawer]
+    I -->|No - SCREENED_OUT| K[Store in AI Screened Audit Drawer]
     
     K -->|HR Manual Override| L[One-Click Promotion to Active Pipeline]
 ```
 
-### Complete ATS Pipeline Workflow:
+### Complete Candidate Pipeline Workflow:
 1. **Email Ingestion**: Candidates send application emails with CV attachments (PDF/DOCX, up to 10 MB) directly to the HR mailbox.
 2. **Background Cron Polling**: An autonomous background daemon ([`gmail.service.js`](src/services/gmail.service.js)) polls the mailbox every 5 minutes (configurable via `GMAIL_POLL_CRON`) using `node-cron`.
 3. **In-Memory Text Extraction & Storage**:
@@ -286,7 +286,7 @@ flowchart TD
    * **Zod Schema Validation**: Evaluates candidate experience, core skills, education, and domain keywords, producing a structured JSON breakdown with recruiter strengths and identified gaps.
 6. **Pipeline Routing & Audit Governance**:
    * **Score ≥ 70 (`CONFIRMED`)**: Candidate is automatically enrolled in the active **"Applied" (`APPLIED`)** Kanban stage with their verified **AI Score Badge**.
-   * **Score < 70 (`SCREENED_OUT`)**: Candidate is preserved in the database audit log and visible in the **"AI Screened-Out"** drawer. HR managers retain full authority to execute a one-click **"Override & Add to Pipeline"** action at any time.
+   * **Score < 70 (`SCREENED_OUT`)**: Candidate is preserved in the database audit log and visible in the **"AI Screened"** drawer. HR managers retain full authority to execute a one-click **"Override & Add to Pipeline"** action at any time.
 7. **Non-Blocking Execution (HTTP 202)**:
    * Manual sync triggers (`POST /api/recruitment/ai-screening/sync`) return `202 Accepted` immediately, delegating the heavy batch processing to a background worker. The client polls `GET /api/recruitment/ai-screening/status` without blocking the Node.js event loop.
 
@@ -800,7 +800,7 @@ All REST endpoints are mounted under `/api` and return standardized, sanitized J
 | `GET` | `/api/payroll/my-payslips` | Fetch employee's personal payslip records | Authenticated |
 | `PUT` | `/api/payroll/payslips/:id/status` | Advance payslip payment status (`PAID`) | `ADMIN`, `HR_MANAGER` |
 
-### 🎯 6. Recruitment, ATS Pipeline & Candidate Delivery (`/api/recruitment`)
+### 🎯 6. Recruitment, Candidate Pipeline & Candidate Delivery (`/api/recruitment`)
 | Method | Endpoint | Description | Role / Access |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/recruitment/stats` | Aggregated ATS metrics, counts & velocity | Authenticated |
