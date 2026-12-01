@@ -907,8 +907,33 @@ export const api = {
       throw new Error(err.message || 'Failed to download candidate resume');
     }
     const blob = await res.blob();
+    const contentDisposition = res.headers.get('Content-Disposition') || '';
+    const filenameMatch =
+      contentDisposition.match(/filename\*=UTF-8''([^;\n]+)/i) ||
+      contentDisposition.match(/filename="?([^";\n]+)"?/i);
+
+    let filename = filenameMatch ? decodeURIComponent(filenameMatch[1].trim()) : '';
+    if (!filename) {
+      const contentType = (res.headers.get('Content-Type') || blob.type || '').toLowerCase();
+      const extMap = {
+        'application/pdf': 'pdf',
+        'application/msword': 'doc',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+        'text/plain': 'txt',
+        'image/png': 'png',
+        'image/jpeg': 'jpg',
+      };
+      const ext = extMap[contentType.split(';')[0].trim()] || 'pdf';
+      filename = `candidate-cv-${id}.${ext}`;
+    }
+
     const objectUrl = window.URL.createObjectURL(blob);
-    window.open(objectUrl, '_blank');
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     setTimeout(() => window.URL.revokeObjectURL(objectUrl), 60000);
     return true;
   },
