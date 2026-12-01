@@ -214,7 +214,7 @@ const CandidateCard = React.memo(({
             {isMoveMenuOpen && (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 bottom-full mb-1 w-44 rounded-xl bg-white dark:bg-[#16272E] border border-[#DCE6EA] dark:border-[#223840] shadow-lg p-1 z-30 animate-in fade-in zoom-in-95"
+                className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1 w-44 rounded-xl bg-white dark:bg-[#16272E] border border-[#DCE6EA] dark:border-[#223840] shadow-lg p-1 z-30 animate-in fade-in zoom-in-95"
               >
                 <div className="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-slate-800">
                   Move to stage
