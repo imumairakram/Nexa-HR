@@ -1143,7 +1143,7 @@ const EmployeeDashboard = () => {
                   <div className="flex flex-col items-end shrink-0 gap-1">
                     <span
                       className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                        holiday.countdown.includes('Today')
+                        holiday.countdown?.includes('Today')
                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 animate-pulse'
                           : 'bg-sky-100/80 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300'
                       }`}
