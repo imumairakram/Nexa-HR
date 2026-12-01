@@ -74,21 +74,8 @@ const PipelineToolbar = ({
         </div>
       </div>
 
-      {/* Right: Board & AI Screened-Out Button */}
+      {/* Right: AI Screened Button */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scrollbar-none pb-0.5 md:pb-0 shrink-0">
-        {/* Board View Button */}
-        <div className="flex items-center bg-white dark:bg-[#112229] border border-[#DCE6EA] dark:border-[#223840] rounded-[12px] p-1 shadow-2xs shrink-0">
-          <button
-            type="button"
-            onClick={() => onViewChange && onViewChange('kanban')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold bg-[#0E2A33] text-white dark:bg-[#0B3946] dark:text-[#E8F6FA] shadow-xs cursor-pointer whitespace-nowrap"
-            aria-pressed={true}
-          >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>Board</span>
-          </button>
-        </div>
-
         {/* AI Screened-Out Outlined Button */}
         <button
           type="button"
