@@ -8,15 +8,20 @@ import { DEMO_TODAY_ATTENDANCE_SUMMARY, DEMO_ATTENDANCE_LOGS } from './attendanc
 
 export const DEMO_ADMIN_DASHBOARD = {
   metrics: {
+    totalActiveEmployees: DEMO_EMPLOYEES.length,
     totalEmployees: DEMO_EMPLOYEES.length,
     activeEmployees: DEMO_EMPLOYEES.length,
     presentToday: DEMO_TODAY_ATTENDANCE_SUMMARY.present,
     lateToday: DEMO_TODAY_ATTENDANCE_SUMMARY.late,
     onLeaveToday: DEMO_TODAY_ATTENDANCE_SUMMARY.onLeave,
+    absentToday: DEMO_TODAY_ATTENDANCE_SUMMARY.absent ?? 1,
     attendanceRate: DEMO_TODAY_ATTENDANCE_SUMMARY.attendancePercentage,
+    workforcePresence: DEMO_TODAY_ATTENDANCE_SUMMARY.attendancePercentage ?? 93,
+    onTimeArrival: 87,
     monthlyPayrollBudget: 3850000,
     openRequisitions: 3,
     activeCandidates: 6,
+    pendingLeaveRequests: 2,
     pendingLeavesCount: 2,
     openTicketsCount: 1,
     genderRatio: {
@@ -26,7 +31,16 @@ export const DEMO_ADMIN_DASHBOARD = {
       femalePercentage: 46.7,
     },
   },
-  todayAttendance: DEMO_TODAY_ATTENDANCE_SUMMARY,
+  todayAttendance: {
+    ...DEMO_TODAY_ATTENDANCE_SUMMARY,
+    stats: {
+      present: DEMO_TODAY_ATTENDANCE_SUMMARY.present ?? 14,
+      onTime: 13,
+      late: DEMO_TODAY_ATTENDANCE_SUMMARY.late ?? 1,
+      onLeave: DEMO_TODAY_ATTENDANCE_SUMMARY.onLeave ?? 1,
+      absent: DEMO_TODAY_ATTENDANCE_SUMMARY.absent ?? 1,
+    },
+  },
   charts: {
     departmentHeadcounts: [
       { department: 'Engineering', count: 5, budget: 450000 },
@@ -34,6 +48,62 @@ export const DEMO_ADMIN_DASHBOARD = {
       { department: 'Finance', count: 2, budget: 160000 },
       { department: 'Product & Design', count: 3, budget: 220000 },
       { department: 'Operations', count: 2, budget: 140000 },
+    ],
+    weeklyTrend: [
+      { day: 'Mon', date: 'Mon', attendance: 14, present: 14, late: 0, leave: 1 },
+      { day: 'Tue', date: 'Tue', attendance: 13, present: 13, late: 1, leave: 1 },
+      { day: 'Wed', date: 'Wed', attendance: 15, present: 15, late: 0, leave: 0 },
+      { day: 'Thu', date: 'Thu', attendance: 14, present: 14, late: 1, leave: 0 },
+      { day: 'Fri', date: 'Fri', attendance: 13, present: 13, late: 1, leave: 2 },
+      { day: 'Sat', date: 'Sat', attendance: 14, present: 14, late: 0, leave: 1 },
+      { day: 'Today', date: 'Today', attendance: 14, present: 13, late: 1, leave: 1 },
+    ],
+    attendanceTrends: {
+      '7d': [
+        { day: 'Mon', attendance: 14 },
+        { day: 'Tue', attendance: 13 },
+        { day: 'Wed', attendance: 15 },
+        { day: 'Thu', attendance: 14 },
+        { day: 'Fri', attendance: 13 },
+        { day: 'Sat', attendance: 14 },
+        { day: 'Today', attendance: 14 },
+      ],
+      '30d': [
+        { day: 'Wk 1', attendance: 68 },
+        { day: 'Wk 2', attendance: 71 },
+        { day: 'Wk 3', attendance: 69 },
+        { day: 'Wk 4', attendance: 73 },
+      ],
+    },
+    departmentAttendance: [
+      { department: 'Engineering', onTime: 5, late: 0 },
+      { department: 'HR', onTime: 3, late: 0 },
+      { department: 'Finance', onTime: 2, late: 0 },
+      { department: 'Product', onTime: 2, late: 1 },
+      { department: 'Operations', onTime: 2, late: 0 },
+    ],
+    departmentAttendanceTimeframes: {
+      today: [
+        { department: 'Engineering', onTime: 5, late: 0 },
+        { department: 'HR', onTime: 3, late: 0 },
+        { department: 'Finance', onTime: 2, late: 0 },
+        { department: 'Product', onTime: 2, late: 1 },
+        { department: 'Operations', onTime: 2, late: 0 },
+      ],
+      week: [
+        { department: 'Engineering', onTime: 24, late: 1 },
+        { department: 'HR', onTime: 15, late: 0 },
+        { department: 'Finance', onTime: 10, late: 0 },
+        { department: 'Product', onTime: 13, late: 2 },
+        { department: 'Operations', onTime: 10, late: 0 },
+      ],
+    },
+    departmentPerformance: [
+      { department: 'Engineering', score: 94, fullMark: 100 },
+      { department: 'HR', score: 96, fullMark: 100 },
+      { department: 'Finance', score: 92, fullMark: 100 },
+      { department: 'Product', score: 89, fullMark: 100 },
+      { department: 'Operations', score: 91, fullMark: 100 },
     ],
     attendanceTrend: [
       { date: 'Oct 28', present: 14, late: 0, leave: 1 },

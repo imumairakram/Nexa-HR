@@ -218,14 +218,6 @@ const Login = () => {
     setLoading(true);
     setError('');
     try {
-      const res = await api.demoLogin({ role: targetRole.toLowerCase() });
-      if (res?.data?.token) {
-        navigate(targetRole === 'EMPLOYEE' ? '/employee/dashboard' : '/app/dashboard');
-        return;
-      }
-      throw new Error('Backend demo login did not return a session.');
-    } catch (err) {
-      console.warn('Backend demo login fell back to offline demo session:', err.message);
       startDemoSession(targetRole);
       navigate(targetRole === 'EMPLOYEE' ? '/employee/dashboard' : '/app/dashboard');
     } finally {
