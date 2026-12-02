@@ -35,7 +35,7 @@ export async function fetchNationalHolidays(year, countryCode) {
 function getNationalHolidaysForCountry(year, countryCode) {
   const code = (countryCode || getConfiguredCountry()).toUpperCase();
   try {
-    const hd = new Holidays(code);
+    const hd = new Holidays(code, { languages: 'en' });
     const list = hd.getHolidays(Number(year)) || [];
     return list.map((item, idx) => {
       const dateStr = (item.date || '').split(' ')[0];
