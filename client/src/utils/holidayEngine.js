@@ -148,6 +148,17 @@ export function getYearHolidays(year, timezone = 'Asia/Karachi', dateFormat = 'D
     .filter((h) => Boolean(h.date))
     .map((h) => {
       const dateObj = new Date(`${h.date}T00:00:00`);
+      const todayObj = new Date(`${todayStr}T00:00:00`);
+      const diffDays = Math.round((dateObj - todayObj) / (1000 * 60 * 60 * 24));
+      const countdown =
+        diffDays === 0
+          ? 'Today'
+          : diffDays === 1
+            ? 'Tomorrow'
+            : diffDays > 1
+              ? `In ${diffDays} days`
+              : 'Observed';
+
       const dayOfWeek = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
       const monthIndex = dateObj.getMonth();
       const monthName = MONTH_NAMES[monthIndex] || '';
@@ -168,6 +179,7 @@ export function getYearHolidays(year, timezone = 'Asia/Karachi', dateFormat = 'D
         monthName,
         monthShort,
         status,
+        countdown,
         category: h.category || (h.type?.includes('Religious') ? 'RELIGIOUS' : h.type?.includes('Optional') ? 'OPTIONAL' : 'NATIONAL'),
       };
     })
