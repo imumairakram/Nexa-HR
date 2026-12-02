@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+﻿import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Clock,
   Calendar,
@@ -684,7 +684,7 @@ const EmployeeAttendance = () => {
               {/* Desktop Table View */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                     <tr>
                       <th className="py-3.5 px-6">Work Date</th>
                       <th className="py-3.5 px-4">Punch In</th>
@@ -728,7 +728,7 @@ const EmployeeAttendance = () => {
                                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                                   {log.checkIn}
                                 </span>
-                                <div className="text-[10px] text-slate-400 font-sans mt-0.5">
+                                <div className="text-[11px] text-slate-400 font-sans mt-0.5">
                                   {isLate ? 'Late Arrival Flagged' : 'On-Time Shift Start'}
                                 </div>
                               </div>
@@ -746,7 +746,7 @@ const EmployeeAttendance = () => {
                                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                                   {log.checkOut}
                                 </span>
-                                <div className="text-[10px] text-slate-400 font-sans mt-0.5">
+                                <div className="text-[11px] text-slate-400 font-sans mt-0.5">
                                   {log.checkOut !== '--:--' ? 'Shift Completed' : 'Shift Active'}
                                 </div>
                               </div>

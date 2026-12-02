@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import AppPageHeader from '../../../components/navigation/AppPageHeader';
 import {
   FileText,
@@ -475,7 +475,7 @@ const JobApplication = () => {
         {/* Desktop Table View (Hidden on Mobile) */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+            <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
               <tr>
                 <th className="py-3.5 px-6">Candidate</th>
                 <th className="py-3.5 px-4">Applied Position</th>
@@ -491,12 +491,12 @@ const JobApplication = () => {
                 <tr key={a.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                   <td className="py-4 px-6 font-extrabold text-slate-900 dark:text-white">
                     <div>{a.name}</div>
-                    <div className="text-[10px] text-slate-400 font-sans tabular-nums">{a.id}</div>
+                    <div className="text-[11px] text-slate-400 font-sans tabular-nums">{a.id}</div>
                   </td>
                   <td className="py-4 px-4 font-semibold text-blue-600 dark:text-blue-400">{a.role}</td>
                   <td className="py-4 px-4 font-medium text-slate-600 dark:text-slate-300">
                     <div>{a.email}</div>
-                    <div className="text-[10px] text-slate-400">{a.phone}</div>
+                    <div className="text-[11px] text-slate-400">{a.phone}</div>
                   </td>
                   <td className="py-4 px-4">
                     <span className="inline-flex items-center gap-1 font-black text-amber-500">

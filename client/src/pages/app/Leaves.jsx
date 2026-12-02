@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   CalendarDays,
   ShieldCheck,
@@ -794,7 +794,7 @@ const Leaves = () => {
               {/* Desktop Table View */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                     <tr>
                       {selectedEmployee === 'ALL' && (
                         <th className="py-3.5 px-6">Employee</th>
@@ -843,11 +843,11 @@ const Leaves = () => {
                                   >
                                     {req.user?.firstName} {req.user?.lastName}
                                   </button>
-                                  <div className="text-[10px] text-[#596780] dark:text-slate-400 font-sans tabular-nums flex items-center gap-1.5 mt-0.5">
-                                    <span>{req.user?.employeeCode || req.user?.email}</span>
+                                  <div className="text-[11px] text-[#596780] dark:text-slate-400 font-sans tabular-nums flex items-center gap-1.5 mt-0.5">
+                                    {req.user?.employeeCode && <span>{req.user.employeeCode}</span>}
                                     {(req.user?.department || req.user?.profile?.department?.name) && (
                                       <>
-                                        <span>•</span>
+                                        {req.user?.employeeCode && <span>•</span>}
                                         <span className="text-slate-600 dark:text-slate-400 truncate max-w-[110px]">
                                           {typeof req.user.department === 'object'
                                             ? req.user.department?.name
@@ -881,7 +881,7 @@ const Leaves = () => {
                               <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                                 {req.leaveType?.name?.trim().toLowerCase() === 'annual leave' ? 'Annual Vacation' : (req.leaveType?.name || 'General Leave')}
                               </span>
-                              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">
                                 {req.leaveType?.isPaid !== false ? 'Paid Allowance' : 'Unpaid Leave'}
                               </div>
                             </div>

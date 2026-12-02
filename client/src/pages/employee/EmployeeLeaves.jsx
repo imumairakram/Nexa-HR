@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+﻿import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   CalendarDays,
   ShieldCheck,
@@ -715,7 +715,7 @@ const EmployeeLeaves = () => {
               {/* Desktop Table View */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                  <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                     <tr>
                       <th className="py-3.5 px-6">Leave Duration & Dates</th>
                       <th className="py-3.5 px-4">Leave Policy</th>
@@ -773,7 +773,7 @@ const EmployeeLeaves = () => {
                               <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                                 {formatLeaveTypeName(req.leaveType?.name)}
                               </span>
-                              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">
                                 {req.leaveType?.isPaid !== false ? 'Paid Allowance' : 'Unpaid Leave'}
                               </div>
                             </div>
@@ -822,7 +822,7 @@ const EmployeeLeaves = () => {
                                   <UserCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                                   <span>Approved</span>
                                 </span>
-                                <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                   by {req.approvedBy?.firstName || 'HR Lead'} {req.approvedBy?.lastName || ''}
                                 </span>
                               </div>
@@ -831,7 +831,7 @@ const EmployeeLeaves = () => {
                                 <span className="text-rose-700 dark:text-rose-300 font-bold">
                                   Declined
                                 </span>
-                                <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 max-w-[200px] truncate" title={req.rejectionReason}>
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 max-w-[200px] truncate" title={req.rejectionReason}>
                                   {req.rejectionReason || 'Declined by HR'}
                                 </span>
                               </div>
@@ -841,7 +841,7 @@ const EmployeeLeaves = () => {
                                   <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                                   <span>Awaiting Review</span>
                                 </span>
-                                <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                   In HR Management Queue
                                 </span>
                               </div>

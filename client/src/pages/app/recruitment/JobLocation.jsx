@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import AppPageHeader from '../../../components/navigation/AppPageHeader';
 import { MapPin, Plus, CheckCircle2, X, Search, Building2, Globe, RefreshCw } from 'lucide-react';
 import { api } from '../../../services/api';
@@ -236,7 +236,7 @@ const JobLocation = () => {
         {/* Desktop Table View (Hidden on Mobile) */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-400 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+            <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-400 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
               <tr>
                 <th className="py-3.5 px-4">Campus / Facility Name</th>
                 <th className="py-3.5 px-4">City & State</th>

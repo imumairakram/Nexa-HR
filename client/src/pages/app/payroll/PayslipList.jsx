@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import AppPageHeader from '../../../components/navigation/AppPageHeader';
 import SparkMetricCard from '../../../components/common/SparkMetricCard';
 import ModernSearchBarSection from '../../../components/common/ModernSearchBarSection';
@@ -445,7 +445,7 @@ const PayslipList = () => {
         {/* Desktop Table View (Hidden on Mobile) */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+            <thead className="bg-slate-50 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
               <tr>
                 <th className="py-3.5 px-6">Invoice Ref</th>
                 <th className="py-3.5 px-4">Employee</th>
@@ -460,12 +460,12 @@ const PayslipList = () => {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((p) => (
                 <tr key={p.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="py-4 px-6 font-sans tabular-nums text-[10px] font-bold text-slate-400">
+                  <td className="py-4 px-6 font-sans tabular-nums text-[11px] font-bold text-slate-400">
                     {p.id}
                   </td>
                   <td className="py-4 px-4 font-extrabold text-slate-900 dark:text-white">
                     <div>{p.employee}</div>
-                    <div className="text-[10px] text-slate-400 font-sans tabular-nums">{p.code} � {p.dept}</div>
+                    <div className="text-[11px] text-slate-400 font-sans tabular-nums">{p.code} � {p.dept}</div>
                   </td>
                   <td className="py-4 px-4 font-semibold text-slate-700 dark:text-slate-300">{p.month}</td>
                   <td className="py-4 px-4 font-medium text-slate-900 dark:text-white">{p.gross.toLocaleString()}</td>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+﻿import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   FileText,
   Download,
@@ -1203,7 +1203,7 @@ const EmployeeDocuments = () => {
               {viewMode === 'list' && (
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                    <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                       <tr>
                         <th className="py-3.5 pl-5 pr-3">Document Name & Ref</th>
                         <th className="py-3.5 px-3">Category</th>
@@ -1234,10 +1234,10 @@ const EmployeeDocuments = () => {
                                     {formatDocumentTitle(doc)}
                                   </span>
                                   <div className="flex items-center gap-2 mt-0.5">
-                                    <span className="text-[10px] text-[#687589] dark:text-slate-400 font-sans tabular-nums font-bold">
+                                    <span className="text-[11px] text-[#687589] dark:text-slate-400 font-sans tabular-nums font-bold">
                                       {doc.referenceNumber || `#${doc.id}`}
                                     </span>
-                                    <span className="text-[10px] font-sans tabular-nums font-bold uppercase text-[#687589] dark:text-slate-400">
+                                    <span className="text-[11px] font-sans tabular-nums font-bold uppercase text-[#687589] dark:text-slate-400">
                                       PDF
                                     </span>
                                   </div>
@@ -1446,7 +1446,7 @@ const EmployeeDocuments = () => {
               {viewMode === 'list' && (
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-slate-50/80 dark:bg-slate-800/70 text-slate-400 dark:text-slate-400 uppercase font-black text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                    <thead className="bg-slate-50/80 dark:bg-slate-800/70 text-slate-400 dark:text-slate-400 uppercase font-black text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                       <tr>
                         <th className="py-4 pl-5 pr-3">Handbook / Policy Title</th>
                         <th className="py-4 px-3">Category</th>

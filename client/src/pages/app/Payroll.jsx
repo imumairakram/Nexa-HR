@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CreditCard,
@@ -377,7 +377,7 @@ const Payroll = () => {
             {/* Desktop Table View (Hidden on Mobile) */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                   <tr>
                     <th className="py-3.5 px-6">Pay Period Cycle</th>
                     <th className="py-3.5 px-4">Disbursement Date</th>
@@ -394,7 +394,7 @@ const Payroll = () => {
                     <tr key={run.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="py-4 px-6">
                         <div className="font-extrabold text-slate-900 dark:text-white">{run.month}</div>
-                        <div className="text-[10px] text-slate-400 font-sans tabular-nums">{run.id}</div>
+                        <div className="text-[11px] text-slate-400 font-sans tabular-nums">{run.id}</div>
                       </td>
                       <td className="py-4 px-4 font-semibold text-slate-700 dark:text-slate-300">{run.payDate}</td>
                       <td className="py-4 px-4 font-bold text-slate-800 dark:text-slate-200">{run.employeesCount} Staff</td>

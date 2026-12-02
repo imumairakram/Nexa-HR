@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import AppPageHeader from '../../components/navigation/AppPageHeader';
 import SparkMetricCard from '../../components/common/SparkMetricCard';
 import ModernSearchBarSection from '../../components/common/ModernSearchBarSection';
@@ -496,7 +496,7 @@ const LeavePolicy = () => {
 
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 dark:border-slate-800">
+                <thead className="bg-slate-50/75 dark:bg-slate-800/60 text-[#595959] dark:text-slate-300 uppercase font-bold text-[11px] tracking-wider border-b border-slate-100 dark:border-slate-800">
                   <tr>
                     <th className="py-3.5 pl-6 pr-3">Policy Name & Code</th>
                     <th className="py-3.5 px-3">Description</th>
@@ -522,7 +522,7 @@ const LeavePolicy = () => {
                             >
                               {p.name}
                             </button>
-                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-bold uppercase">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono font-bold uppercase">
                               {p.code || 'POLICY'}
                             </div>
                           </div>
@@ -543,7 +543,7 @@ const LeavePolicy = () => {
 
                         <td className="py-4 px-3 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-[10px] text-[10px] font-bold border ${
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-[10px] text-[11px] font-bold border ${
                               paid
                                 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'

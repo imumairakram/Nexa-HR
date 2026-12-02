@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+﻿import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   FileText,
   Download,
@@ -1648,7 +1648,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
               {viewMode === 'list' && (
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-sky-50/40 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase font-black text-[10px] tracking-wider border-b border-sky-100/80 dark:border-slate-800">
+                    <thead className="bg-sky-50/40 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase font-black text-[11px] tracking-wider border-b border-sky-100/80 dark:border-slate-800">
                       <tr>
                         <th className="py-3.5 pl-5 pr-3">Document Title & Ref</th>
                         <th className="py-3.5 px-3">Employee</th>
@@ -1674,7 +1674,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
                                 <span className="font-extrabold text-slate-900 dark:text-white text-xs block line-clamp-2 whitespace-normal leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                                   {doc.title && doc.title.trim().toLowerCase() !== 'file' ? doc.title : (doc.typeLabel || 'Professional Certificate')}
                                 </span>
-                                <span className="text-[10px] text-[#687589] dark:text-slate-400 font-sans tabular-nums font-bold tracking-tight">
+                                <span className="text-[11px] text-[#687589] dark:text-slate-400 font-sans tabular-nums font-bold tracking-tight">
                                   {doc.referenceNumber || `#${doc.id}`}
                                 </span>
                               </div>
@@ -1690,7 +1690,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
                                 <div className="font-bold text-slate-900 dark:text-white text-xs">
                                   {doc.employeeName || 'Company Team Member'}
                                 </div>
-                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans tabular-nums">
+                                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans tabular-nums">
                                   {doc.employeeCode || doc.designation || 'Staff'}
                                 </div>
                               </div>
@@ -1703,7 +1703,7 @@ ${doc.description || 'This document serves as an official verified corporate rec
                                 {doc.typeLabel || doc.type}
                               </span>
                               {doc.uploadedBy === 'EMPLOYEE' && (
-                                <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                                <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
                                   Employee Upload
                                 </span>
                               )}
